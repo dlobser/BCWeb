@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Candy - Scientific Background</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'Carbon Block';
+            src: url('src/fonts/Alba_modified.ttf') format('truetype');
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Carbon Block', sans-serif;
+            color: #222;
+        }
+
+        .hero-science {
+            background-image: url('src/images/BC_BG.jpg');
+            background-size: 512px;
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+            position: relative;
+        }
+
+        .hero-science h1,
+        .hero-science p {
+            color: white;
+        }
+
+        .hero-science::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 1);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .science-section {
+            background-image: url('src/images/BCBG_02.jpg');
+            background-size: 512px;
+            padding: 50px 0;
+        }
+
+        .science-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .reference-section {
+            background-color: #f8f9fa;
+            padding: 40px 0;
+        }
+
+        .reference-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .reference-link {
+            color: #0066cc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .reference-link:hover {
+            color: #0052a3;
+            text-decoration: underline;
+        }
+
+        .footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .footnote {
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .reference-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .reference-list li {
+            margin-bottom: 1rem;
+        }
+
+        .poster-section {
+            background-image: url('src/images/BCBG_02.jpg');
+            background-size: 512px;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .poster-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .poster-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .poster-caption {
+            color: white;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 95%;
+            max-height: 95%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #bbb;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hero-science">
+        <div class="hero-content">
+            <h1>The Science Behind Brain Candy</h1>
+            <p class="lead">by: Till Holzapfel</p>
+        </div>
+    </div>
+
+    <!-- Poster Section -->
+    <div class="poster-section">
+        <div class="container">
+            <img src="src/images/BCPoster.jpg" alt="Brain Candy Scientific Poster" class="poster-image" id="posterImage">
+            <p class="poster-caption">Click to view larger image</p>
+        </div>
+    </div>
+
+    <!-- Modal for larger image -->
+    <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <div class="science-section">
+        <div class="container">
+            <div class="science-card">
+                <h2>Neural Symphony</h2>
+                <p>Inside your head, billions of neurons are performing an intricate dance - not random, but
+                    orchestrated in rhythmic patterns that scientists can measure and map. Like a vast neural symphony,
+                    these patterns shift and flow as you move between different states of consciousness - from intense
+                    focus to deep relaxation and boundless bliss.</p>
+                <p>Like waves rippling through a cosmic ocean, your brain pulses with rhythmic patterns of activity.
+                    Each state of consciousness has its own signature symphony - from the slow, rolling rhythms of deep
+                    sleep to the quick, bright cadences of focused attention. Using advanced imaging technologies,
+                    scientists have discovered something extraordinary: these neural rhythms aren't merely electrical
+                    fluctuations, but complex standing waves that dance across vast networks of neurons, echoing
+                    patterns found throughout the natural world. <a href="#ref1" class="footnote">[1]</a></p>
+            </div>
+
+            <div class="science-card">
+                <h2>Natural Harmony</h2>
+                <p>This discovery points to an even deeper truth: our nervous system has evolved in profound resonance
+                    with nature's own rhythms. Just as a violin string vibrates in sympathy with certain musical notes,
+                    our sensory systems respond with exquisite sensitivity to specific patterns woven into the fabric of
+                    our environment. These connecions arise from the fundamental laws of
+                    physics that shape both our world and our biology. <a href="#ref2" class="footnote">[2]</a></p>
+                <p>Through careful observation, researchers have found that our nervous system shows heightened
+                    responsiveness to certain mathematical signatures abundant in nature. This isn't surprising when you
+                    consider that our sensory processing has been fine-tuned through millions of years of evolution to
+                    interpret and respond to our natural environment. This deep resonance may explain why experiences
+                    like walking through a forest or listening to harmonious music can shift our entire state of being. We're quite literally tuning in to the rhythms that shaped us. <a href="#ref3"
+                        class="footnote">[3]</a></p>
+            </div>
+
+            <div class="science-card">
+                <h2>Individual Variations</h2>
+                <p>Just as each musical instrument has its own unique resonant frequencies, each person's nervous system
+                    responds distinctively to different patterns of stimulation. This individuality emerges from the
+                    intricate interplay between our genetic inheritance and our lived experience. Every interaction with
+                    our environment, from early childhood experiences to recent events, helps shape the dynamic
+                    properties of our neural networks. Think of how different people respond to the same piece of music:
+                    while one person might find a particular rhythm deeply relaxing, another might find it energizing,
+                    and still another might feel no strong response at all. These varied reactions reflect how our nervous systems have been tuned through experience. <a href="#ref4"
+                        class="footnote">[4]</a></p>
+            </div>
+
+            <div class="science-card">
+                <h2>Experimental Framework</h2>
+                <p>Building on these insights about neural resonance and individual variation, Brain Candy creates an
+                    experimental environment for exploring consciousness through carefully crafted audio-visual
+                    patterns. While neuroscience has revealed fascinating principles about how our brains process
+                    rhythmic stimulation, we're still at the early stages of understanding how to apply these insights
+                    effectively. That's why we've designed Brain Candy as both an experiential tool and a framework for
+                    discovery. <a href="#ref5" class="footnote">[5]</a></p>
+            </div>
+
+            <div class="science-card">
+                <h2>Design Principles</h2>
+                <p>At its core, Brain Candy offers a collection of audio-visual experiences designed to evoke fascination and altered states. Each "candy" represents a unique combination of rhythmic flicker, geometric patterns, and sound. The visual patterns draw from research on phosphenes and form constants, the geometric structures that spontaneously appear during altered states, whether induced by meditation, psychedelics, or rhythmic stimulation. These include lattices, spirals, tunnels, radial forms, and mandala-like structures that have been documented across cultures and induction methods. Rather than creating arbitrary visuals, Brain Candy uses patterns shown to naturally arise in human visual processing during altered states, potentially making them more readily processed and experientially engaging.<a href="#ref6" class="footnote">[6]</a></p></p>
+            </div>
+
+            <div class="science-card">
+                <h2>Ancient Wisdom, Modern Science</h2>
+                <p>What makes this exploration particularly exciting is how it combines ancient wisdom with modern
+                    science. Traditional practices across cultures have long recognized that different types of rhythmic
+                    stimulation can facilitate different states of consciousness. Now, through advanced neuroimaging and
+                    careful experimental design, we're beginning to understand the underlying mechanisms. Research shows
+                    that specific variations in stimulus patterns can lead to measurable changes in brain network
+                    dynamics and cognitive flexibility. <a href="#ref7" class="footnote">[7]</a></p>
+            </div>
+
+            <div class="science-card">
+                <h2>Join the Journey</h2>
+                <p>Rather than claiming to have decoded all these relationships, Brain Candy invites you to become an
+                    active participant in this investigation. Think of it as a consciousness laboratory where you can
+                    explore how different patterns of stimulation interact with your unique nervous system. By paying
+                    attention to how different candies affect your experience - whether they promote focus, creativity,
+                    relaxation, or other states - you contribute to our collective understanding of these relationships.
+                    <a href="#ref8" class="footnote">[8]</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="reference-section" id="references">
+        <div class="container">
+            <h2 class="text-center mb-4">References & Further Reading</h2>
+            <div class="reference-card">
+                <div class="reference-list">
+                    <div id="ref1">
+                        [1] <br><a href="https://www.nature.com/articles/s42003-023-04474-1" class="reference-link">Distributed harmonic patterns of structure-function dependence orchestrate human consciousness</a>
+                        <div class="mt-2">
+                            Related Talks:
+                            <ul>
+                                <li><a href="https://www.youtube.com/watch?v=JCEYtgbbpxg" class="reference-link">Dr Selen Atasoy: From Harmonics to Enlightenment</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=6e_1mQalqwY" class="reference-link">Dr Joana Cabral: Oscillatory modes as the basis of a brain melody</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=Q3oItpVa9fs" class="reference-link">CYMATICS: Science Vs. Music - Nigel Stanford</a></li>
+                            </ul>
+                        </div>
+                    </div>
+    
+                    <div id="ref2">
+                        [2] <br>
+                        <ul>
+                            <li><a href="https://www.researchgate.net/publication/223382409_Fractal-Cantorian_geometry_Hausdorff_dimension_and_the_fundamental_laws_of_physics" class="reference-link">Fractal–Cantorian geometry, Hausdorff dimension and the fundamental laws of physics</a></li>
+                            <li><a href="https://www.researchgate.net/publication/374154827_Fractals_and_the_Fabric_of_Existence_An_Exploration_through_the_Lens_of_STOEM" class="reference-link">Fractals and the Fabric of Existence: An Exploration through the Lens of STOEM</a></li>
+                        </ul>
+                    </div>
+    
+                    <div id="ref3">
+                        [3] <br>
+                        <ul>
+                            <li><a href="https://www.researchgate.net/publication/378898638_Fractal_Fluency_Processing_of_Fractal_Stimuli_Across_Sight_Sound_and_Touch" class="reference-link">Fractal Fluency: Processing of Fractal Stimuli Across Sight, Sound, and Touch</a></li>
+                        </ul>
+                    </div>
+    
+                    <div id="ref4">
+                        [4] <br>
+                        <ul>
+                            <li><a href="https://www.semanticscholar.org/paper/Editorial%253A-Sensory-Processing-Across-the-Lifespan%253A-Miller-Marco/8832a09e6978adf058b55c1d598cfdd729948d8b" class="reference-link">Sensory Processing Across the Lifespan</a></li>
+                            <li><a href="https://www.sciencedirect.com/science/article/pii/S1364661324000342" class="reference-link">Aphantasia and hyperphantasia: exploring imagery vividness extremes</a></li>
+                            <li><a href="https://www.sciencedirect.com/topics/psychology/sensory-processing" class="reference-link">Sensory Processing</a></li>
+                        </ul>
+                    </div>
+    
+                    <div id="ref5">
+                        [5] <br>
+                        <ul>
+                            <li><a href="https://direct.mit.edu/imag/article/doi/10.1162/imag_a_00033/118034/Flicker-light-stimulation-induces-thalamocortical" class="reference-link">Flicker light stimulation induces thalamocortical hyperconnectivity</a></li>
+                            <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10198548/" class="reference-link">Binaural beats to entrain the brain?</a></li>
+                        </ul>
+                    </div>
+    
+                    <div id="ref6">
+                        [6] <br>
+                        <ul>
+                            <li><a href="https://philarchive.org/rec/KEPTAU-5" class="reference-link">Keppel Hesselink, J. M. (2025). Toward an Updated Classification of Phosphene Forms: Integrating Subjective Reports, Form Constants, and Closed-Eye Visual Grading into the Yoga of Inner Light. PhilArchive.</a></li>
+                        </ul>
+                    </div>
+    
+                    <div id="ref7">
+                        [7] <br>
+                        <ul>
+                            <li><a href="https://www.mdpi.com/2813-9844/6/2/36" class="reference-link">Exploring the Therapeutic Potential of Virtual Reality</a></li>
+                            <li><a href="https://www.sciencedirect.com/science/article/pii/S0028390822003598" class="reference-link">More than meets the eye: The role of sensory dimensions in psychedelic brain dynamics</a></li>
+                        </ul>
+                    </div>
+    
+                    <div id="ref8">
+                        [8] <br>
+                        <ul>
+                            <li><a href="https://qri.org/blog/cessation-simulations#coupling-kernels" class="reference-link">Towards Computational Simulations of Cessation</a></li>
+                            <li><a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.1073235/full" class="reference-link">Cyberdelics in context</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Support Chat Button -->
+    <div style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;">
+        <a href="chatbot.html" style="
+            background: linear-gradient(135deg, #8ebb05, #a8d905);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(142, 187, 5, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: block;
+            text-align: center;
+            min-width: 120px;
+        " onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 6px 20px rgba(142, 187, 5, 0.6)';" 
+           onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 15px rgba(142, 187, 5, 0.4)';">
+            💬 Support Chat
+        </a>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2024, Developed by: Brain Candy LLC. All rights
+            reserved.</p>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <!-- Modal functionality -->
+    <script>
+        // Get the modal
+        var modal = document.getElementById("imageModal");
+        
+        // Get the image and insert it inside the modal
+        var img = document.getElementById("posterImage");
+        var modalImg = document.getElementById("modalImage");
+        
+        img.onclick = function(){
+            modal.style.display = "block";
+            modalImg.src = this.src;
+        }
+        
+        // Get the <span> element that closes the modal
+        var span = document.getElementsByClassName("close")[0];
+        
+        // When the user clicks on <span> (x), close the modal
+        span.onclick = function() { 
+            modal.style.display = "none";
+        }
+        
+        // When the user clicks anywhere outside of the image, close the modal
+        modal.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -4,420 +4,799 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brain Candy - Scientific Background</title>
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Brain Candy: the science, and how to use it</title>
+    <meta name="description" content="What Brain Candy does that other meditation apps don't, the research behind flicker light, and how to get the most out of a session.">
+    <link rel="icon" type="image/png" href="src/images/BrainCandyIcon_64.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <style>
-        @font-face {
-            font-family: 'Carbon Block';
-            src: url('src/fonts/Alba_modified.ttf') format('truetype');
+        :root {
+            --plum: #1c0a2d;
+            --plum-2: #2a1145;
+            --plum-3: #3a1a5c;
+            --pink: #ff8ccf;
+            --blue: #6fd0ff;
+            --lilac: #c3a6ff;
+            --yellow: #ffe66d;
+            --mint: #8ff0c4;
+            --text: #fff5fb;
+            --muted: #d6c4ea;
+            --nav-h: 64px;
+            --radius: 28px;
+        }
+
+        * { box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(var(--nav-h) + 16px);
         }
 
         body {
-            font-family: 'Montserrat', sans-serif;
-            line-height: 1.6;
-            color: #333;
+            margin: 0;
+            font-family: 'Nunito', system-ui, sans-serif;
+            font-size: 1.125rem;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--plum);
+            overflow-x: hidden;
         }
 
-        h1,
-        h2,
-        h3 {
-            font-family: 'Carbon Block', sans-serif;
-            color: #222;
+        h1, h2, h3 {
+            font-family: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+            line-height: 1.1;
+            margin: 0 0 0.5em;
         }
 
-        .hero-science {
-            background-image: url('src/images/BC_BG.jpg');
-            background-size: 512px;
-            color: white;
-            text-align: center;
-            padding: 50px 20px;
-            position: relative;
+        h1 { font-size: clamp(2.3rem, 5.4vw, 4rem); font-weight: 800; }
+        h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 800; }
+        h3 { font-size: 1.45rem; font-weight: 700; }
+        p { margin: 0 0 1em; }
+        a { color: var(--blue); }
+        img { max-width: 100%; display: block; }
+
+        .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+        .narrow { width: min(760px, 100% - 40px); margin-inline: auto; }
+        .center { text-align: center; }
+        .muted { color: var(--muted); }
+        .pink { color: var(--pink); }
+        .blue { color: var(--blue); }
+        .lilac { color: var(--lilac); }
+        .yellow { color: var(--yellow); }
+        .mint { color: var(--mint); }
+
+        sup a {
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-decoration: none;
+            color: var(--yellow);
+            padding: 0 2px;
         }
 
-        .hero-science h1,
-        .hero-science p {
-            color: white;
-        }
-
-        .hero-science::before {
-            content: "";
-            position: absolute;
+        /* ---------- Top bar ---------- */
+        .topbar {
+            position: sticky;
             top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 1);
+            z-index: 100;
+            height: var(--nav-h);
+            background: rgba(28, 10, 45, 0.86);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 2px solid rgba(195, 166, 255, 0.25);
         }
 
-        .hero-content {
+        .topbar .wrap { height: 100%; display: flex; align-items: center; gap: 18px; }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 800;
+            font-size: 1.45rem;
+            white-space: nowrap;
+        }
+
+        .brand img { width: 36px; height: 36px; }
+        .brand .b1 { color: var(--lilac); }
+        .brand .b2 { color: var(--blue); }
+
+        .nav { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+
+        .nav a {
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: var(--text);
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .nav a:hover { background: rgba(195, 166, 255, 0.2); }
+
+        .nav-toggle {
+            display: none;
+            margin-left: auto;
+            width: 44px;
+            height: 44px;
+            border: 0;
+            border-radius: 14px;
+            background: rgba(195, 166, 255, 0.2);
+            color: var(--text);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        /* ---------- Buttons ---------- */
+        .btn, .nav a.btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            line-height: 1;
+            padding: 16px 30px 14px;
+            border-radius: 999px;
+            text-decoration: none;
+            color: #24103a;
+            background: var(--pink);
+            box-shadow: 0 6px 0 #c2549a, 0 14px 26px rgba(0, 0, 0, 0.3);
+            transition: transform 0.12s ease;
+        }
+
+        .btn:hover, .nav a.btn:hover { transform: translateY(-2px); background: var(--pink); }
+        .btn.blue-btn { background: var(--blue); box-shadow: 0 6px 0 #3795c6, 0 14px 26px rgba(0, 0, 0, 0.3); color: #0c2740; }
+        .btn.small, .nav a.btn.small { font-size: 1.02rem; padding: 10px 18px 8px; box-shadow: 0 4px 0 #c2549a; }
+        .btn.ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 2px rgba(195, 166, 255, 0.6); }
+        .cta-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: center; }
+
+        /* ---------- Placeholder art ---------- */
+        .ph {
+            position: relative;
+            margin: 0;
+            aspect-ratio: 4 / 3;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--plum-3);
+            border: 3px dashed rgba(195, 166, 255, 0.55);
+            display: grid;
+            place-items: center;
+        }
+
+        .ph.wide { aspect-ratio: 16 / 9; }
+        .ph.square { aspect-ratio: 1; }
+        .ph > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .ph .art { position: absolute; inset: 0; }
+        .ph svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+        .ph figcaption {
             position: relative;
             z-index: 1;
-        }
-
-        .science-section {
-            background-image: url('src/images/BCBG_02.jpg');
-            background-size: 512px;
-            padding: 50px 0;
-        }
-
-        .science-card {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 10px;
-            padding: 30px;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        .reference-section {
-            background-color: #f8f9fa;
-            padding: 40px 0;
-        }
-
-        .reference-card {
-            background: white;
-            border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-        }
-
-        .reference-link {
-            color: #0066cc;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .reference-link:hover {
-            color: #0052a3;
-            text-decoration: underline;
-        }
-
-        .footer {
-            background-color: #222;
-            color: white;
+            max-width: 80%;
             text-align: center;
-            padding: 20px;
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            line-height: 1.3;
+            color: var(--text);
+            background: rgba(28, 10, 45, 0.82);
+            padding: 10px 16px 8px;
+            border-radius: 16px;
         }
 
-        .footnote {
-            color: #0066cc;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .reference-list {
-            list-style-type: none;
-            padding-left: 0;
-        }
-
-        .reference-list li {
-            margin-bottom: 1rem;
-        }
-
-        .poster-section {
-            background-image: url('src/images/BCBG_02.jpg');
-            background-size: 512px;
-            padding: 40px 0;
-            text-align: center;
-        }
-
-        .poster-image {
-            max-width: 100%;
-            height: auto;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-            cursor: pointer;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .poster-image:hover {
-            transform: scale(1.02);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-        }
-
-        .poster-caption {
-            color: white;
-            font-size: 0.9rem;
-            margin-top: 10px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
-        }
-
-        /* Modal styles */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 9999;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.9);
-        }
-
-        .modal-content {
-            margin: auto;
+        .ph figcaption small {
             display: block;
-            max-width: 95%;
-            max-height: 95%;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: 0.72rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--yellow);
         }
 
-        .close {
-            position: absolute;
-            top: 15px;
-            right: 35px;
-            color: #f1f1f1;
-            font-size: 40px;
-            font-weight: bold;
-            cursor: pointer;
+        /* soft candy washes behind the labelled placeholders */
+        .art.wash-a { background: radial-gradient(circle at 30% 30%, rgba(255, 140, 207, 0.55), transparent 55%), radial-gradient(circle at 75% 70%, rgba(111, 208, 255, 0.5), transparent 55%); }
+        .art.wash-b { background: radial-gradient(circle at 70% 25%, rgba(255, 230, 109, 0.4), transparent 50%), radial-gradient(circle at 25% 75%, rgba(195, 166, 255, 0.6), transparent 55%); }
+        .art.wash-c { background: radial-gradient(circle at 50% 50%, rgba(143, 240, 196, 0.45), transparent 55%), radial-gradient(circle at 15% 20%, rgba(255, 140, 207, 0.4), transparent 45%); }
+
+        /* the four form constants, drawn in CSS */
+        .art.tunnel { background: repeating-radial-gradient(circle at 50% 50%, #ff8ccf 0 6%, #2a1145 6% 12%); }
+        .art.lattice {
+            background:
+                repeating-linear-gradient(60deg, transparent 0 22px, rgba(111, 208, 255, 0.9) 22px 26px),
+                repeating-linear-gradient(-60deg, transparent 0 22px, rgba(111, 208, 255, 0.9) 22px 26px),
+                #2a1145;
+        }
+        .art.cobweb {
+            background:
+                repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 230, 109, 0.95) 0 1.5deg, transparent 1.5deg 22.5deg),
+                repeating-radial-gradient(circle at 50% 50%, transparent 0 11%, rgba(255, 230, 109, 0.85) 11% 12.5%),
+                #2a1145;
+        }
+        .art.spiral { background: #2a1145; }
+
+        /* ---------- Hero ---------- */
+        .hero {
+            padding: 64px 0 72px;
+            background:
+                radial-gradient(60% 60% at 12% 20%, rgba(255, 140, 207, 0.2), transparent 70%),
+                radial-gradient(55% 60% at 90% 40%, rgba(111, 208, 255, 0.18), transparent 70%);
         }
 
-        .close:hover {
-            color: #bbb;
+        .hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+
+        .eyebrow {
+            display: inline-block;
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #24103a;
+            background: var(--yellow);
+            padding: 5px 16px 3px;
+            border-radius: 999px;
+            transform: rotate(-2deg);
+            margin-bottom: 18px;
+        }
+
+        .lede { font-size: clamp(1.15rem, 2vw, 1.35rem); color: var(--muted); max-width: 44ch; }
+        .lede strong { color: var(--text); }
+
+        .jump { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+        .jump .btn { font-size: 1.1rem; padding: 13px 22px 11px; }
+
+        /* ---------- Sections ---------- */
+        section { padding: 80px 0; }
+        .band { background: var(--plum-2); }
+        .section-intro { max-width: 62ch; margin: 0 auto 44px; text-align: center; color: var(--muted); }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+        .card { background: var(--plum-3); border-radius: var(--radius); padding: 28px; }
+        .band .card { background: rgba(255, 255, 255, 0.07); }
+        .card p:last-child { margin-bottom: 0; }
+
+        /* Difference */
+        .versus { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; }
+        .versus .them { background: transparent; border: 2px dashed rgba(214, 196, 234, 0.4); color: var(--muted); }
+        .versus .us {
+            background: linear-gradient(135deg, #ff8ccf, #c3a6ff 55%, #6fd0ff);
+            color: #24103a;
+            transform: rotate(1deg);
+            box-shadow: 0 20px 50px rgba(255, 140, 207, 0.25);
+        }
+        .versus ul { margin: 0; padding: 0; list-style: none; }
+        .versus li { padding: 8px 0 8px 34px; position: relative; font-weight: 600; }
+        .versus li::before { position: absolute; left: 0; top: 7px; font-size: 1.2rem; }
+        .versus .them li::before { content: "~"; font-weight: 800; left: 8px; }
+        .versus .us li::before { content: "✦"; }
+
+        .pull {
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 700;
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            line-height: 1.25;
+            text-align: center;
+            max-width: 26ch;
+            margin: 56px auto 0;
+        }
+
+        /* Split rows (text beside art) */
+        .split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+        .split + .split { margin-top: 72px; }
+        .split.flip .ph { order: 2; }
+
+        .tag {
+            display: inline-block;
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #24103a;
+            padding: 3px 14px 1px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .tag.t-pink { background: var(--pink); }
+        .tag.t-blue { background: var(--blue); }
+        .tag.t-mint { background: var(--mint); }
+        .tag.t-yellow { background: var(--yellow); }
+
+        .forms figure + p, .forms .label {
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 12px 0 0;
+        }
+
+        .forms .sub { text-align: center; color: var(--muted); font-size: 0.98rem; margin: 0; }
+
+        /* How to use */
+        .steps { counter-reset: step; display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+
+        .step { position: relative; padding-left: 92px; min-height: 96px; }
+
+        .step::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 22px;
+            top: 26px;
+            width: 52px;
+            height: 52px;
+            display: grid;
+            place-items: center;
+            padding-top: 4px;
+            border-radius: 50%;
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 800;
+            font-size: 1.7rem;
+            line-height: 1;
+            color: #24103a;
+            background: var(--pink);
+        }
+
+        .step:nth-child(4n+2)::before { background: var(--yellow); }
+        .step:nth-child(4n+3)::before { background: var(--blue); }
+        .step:nth-child(4n+4)::before { background: var(--mint); }
+
+        .recipe h3 { margin-bottom: 6px; }
+        .recipe .when { font-family: 'Baloo 2', sans-serif; font-weight: 700; color: var(--yellow); margin-bottom: 8px; }
+
+        .note {
+            margin: 40px auto 0;
+            max-width: 720px;
+            padding: 18px 24px;
+            border-radius: 20px;
+            border: 2px solid #ff6b81;
+            background: rgba(28, 10, 45, 0.6);
+            font-size: 1.02rem;
+        }
+
+        .note a { color: #ff9aa9; font-weight: 700; }
+
+        /* References */
+        .refs ol { margin: 0; padding-left: 1.4em; columns: 2; column-gap: 40px; font-size: 0.98rem; }
+        .refs li { break-inside: avoid; padding: 4px 0; }
+        .refs li::marker { color: var(--yellow); font-weight: 700; }
+        .refs a { color: var(--muted); }
+        .refs a:hover { color: var(--text); }
+
+        .final {
+            text-align: center;
+            background:
+                linear-gradient(rgba(28, 10, 45, 0.72), rgba(28, 10, 45, 0.72)),
+                url('src/images/splash_wide.jpg') center / cover no-repeat;
+        }
+
+        footer { background: #12061d; padding: 30px 0; text-align: center; font-size: 1rem; color: var(--muted); }
+        footer a { color: var(--muted); margin: 0 8px; }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 900px) {
+            .nav-toggle { display: block; }
+
+            .nav {
+                display: none;
+                position: absolute;
+                top: var(--nav-h);
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                padding: 12px 20px 20px;
+                background: var(--plum-2);
+                border-bottom: 2px solid rgba(195, 166, 255, 0.25);
+            }
+
+            .nav.open { display: flex; }
+            .nav a { font-size: 1.2rem; padding: 10px 14px; }
+            .nav a.btn { margin-top: 10px; }
+
+            section { padding: 56px 0; }
+            .hero { padding: 40px 0 56px; }
+            .hero .wrap, .split, .versus, .grid-2, .grid-3, .steps { grid-template-columns: 1fr; }
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .split { gap: 28px; }
+            .split + .split { margin-top: 56px; }
+            .split.flip .ph { order: 0; }
+            .versus .us { transform: none; }
+            .refs ol { columns: 1; }
+        }
+
+        @media (max-width: 520px) {
+            body { font-size: 1.05rem; }
+            .step { padding-left: 28px; padding-top: 92px; }
+            .cta-row .btn { width: 100%; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .btn { transition: none; }
         }
     </style>
 </head>
 
 <body>
-    <div class="hero-science">
-        <div class="hero-content">
-            <h1>The Science Behind Brain Candy</h1>
-            <p class="lead">by: Till Holzapfel</p>
+
+    <header class="topbar">
+        <div class="wrap">
+            <a class="brand" href="main.html">
+                <img src="src/images/BrainCandyIcon_64.png" alt="">
+                <span><span class="b1">brain</span> <span class="b2">candy</span></span>
+            </a>
+            <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
+            <nav class="nav" id="nav">
+                <a href="#different">What's different</a>
+                <a href="#science">The science</a>
+                <a href="#use">How to use it</a>
+                <a href="faq.html">FAQ</a>
+                <a href="main.html">Home</a>
+                <a class="btn small" href="main.html#get">Get it · $9.99</a>
+            </nav>
         </div>
-    </div>
+    </header>
 
-    <!-- Poster Section -->
-    <div class="poster-section">
-        <div class="container">
-            <img src="src/images/BCPoster.jpg" alt="Brain Candy Scientific Poster" class="poster-image" id="posterImage">
-            <p class="poster-caption">Click to view larger image</p>
+    <main>
+
+        <!--
+            PLACEHOLDER ART
+            Every <figure class="ph"> on this page is a placeholder. To fill one in, put an
+            <img src="src/images/..." alt="..."> inside the figure and delete its
+            <div class="art"> and <figcaption>. The image will fill the frame.
+        -->
+
+        <!-- Hero -->
+        <div class="hero">
+            <div class="wrap">
+                <div>
+                    <span class="eyebrow">The science, and how to use it</span>
+                    <h1>Your brain already knows how to <span class="pink">make</span> <span class="blue">magic</span></h1>
+                    <p class="lede">
+                        <strong>Brain Candy</strong> combines flickering light, binaural beats, synchronized haptic pulses, and vivid geometric visuals to induce altered states of consciousness.
+                        Here is what that does that other meditation apps don't, and how to get the most out of it.
+                    </p>
+                    <div class="jump">
+                        <a class="btn" href="#use">How to use it</a>
+                        <a class="btn ghost" href="#science">Show me the science</a>
+                    </div>
+                </div>
+                <figure class="ph">
+                    <div class="art wash-a"></div>
+                    <figcaption><small>Placeholder art</small>Hero image: someone in a headset, lit up by color</figcaption>
+                </figure>
+            </div>
         </div>
-    </div>
 
-    <!-- Modal for larger image -->
-    <div id="imageModal" class="modal">
-        <span class="close">&times;</span>
-        <img class="modal-content" id="modalImage">
-    </div>
-
-    <div class="science-section">
-        <div class="container">
-            <div class="science-card">
-                <h2>Neural Symphony</h2>
-                <p>Inside your head, billions of neurons are performing an intricate dance - not random, but
-                    orchestrated in rhythmic patterns that scientists can measure and map. Like a vast neural symphony,
-                    these patterns shift and flow as you move between different states of consciousness - from intense
-                    focus to deep relaxation and boundless bliss.</p>
-                <p>Like waves rippling through a cosmic ocean, your brain pulses with rhythmic patterns of activity.
-                    Each state of consciousness has its own signature symphony - from the slow, rolling rhythms of deep
-                    sleep to the quick, bright cadences of focused attention. Using advanced imaging technologies,
-                    scientists have discovered something extraordinary: these neural rhythms aren't merely electrical
-                    fluctuations, but complex standing waves that dance across vast networks of neurons, echoing
-                    patterns found throughout the natural world. <a href="#ref1" class="footnote">[1]</a></p>
-            </div>
-
-            <div class="science-card">
-                <h2>Natural Harmony</h2>
-                <p>This discovery points to an even deeper truth: our nervous system has evolved in profound resonance
-                    with nature's own rhythms. Just as a violin string vibrates in sympathy with certain musical notes,
-                    our sensory systems respond with exquisite sensitivity to specific patterns woven into the fabric of
-                    our environment. These connecions arise from the fundamental laws of
-                    physics that shape both our world and our biology. <a href="#ref2" class="footnote">[2]</a></p>
-                <p>Through careful observation, researchers have found that our nervous system shows heightened
-                    responsiveness to certain mathematical signatures abundant in nature. This isn't surprising when you
-                    consider that our sensory processing has been fine-tuned through millions of years of evolution to
-                    interpret and respond to our natural environment. This deep resonance may explain why experiences
-                    like walking through a forest or listening to harmonious music can shift our entire state of being. We're quite literally tuning in to the rhythms that shaped us. <a href="#ref3"
-                        class="footnote">[3]</a></p>
-            </div>
-
-            <div class="science-card">
-                <h2>Individual Variations</h2>
-                <p>Just as each musical instrument has its own unique resonant frequencies, each person's nervous system
-                    responds distinctively to different patterns of stimulation. This individuality emerges from the
-                    intricate interplay between our genetic inheritance and our lived experience. Every interaction with
-                    our environment, from early childhood experiences to recent events, helps shape the dynamic
-                    properties of our neural networks. Think of how different people respond to the same piece of music:
-                    while one person might find a particular rhythm deeply relaxing, another might find it energizing,
-                    and still another might feel no strong response at all. These varied reactions reflect how our nervous systems have been tuned through experience. <a href="#ref4"
-                        class="footnote">[4]</a></p>
-            </div>
-
-            <div class="science-card">
-                <h2>Experimental Framework</h2>
-                <p>Building on these insights about neural resonance and individual variation, Brain Candy creates an
-                    experimental environment for exploring consciousness through carefully crafted audio-visual
-                    patterns. While neuroscience has revealed fascinating principles about how our brains process
-                    rhythmic stimulation, we're still at the early stages of understanding how to apply these insights
-                    effectively. That's why we've designed Brain Candy as both an experiential tool and a framework for
-                    discovery. <a href="#ref5" class="footnote">[5]</a></p>
-            </div>
-
-            <div class="science-card">
-                <h2>Design Principles</h2>
-                <p>At its core, Brain Candy offers a collection of audio-visual experiences designed to evoke fascination and altered states. Each "candy" represents a unique combination of rhythmic flicker, geometric patterns, and sound. The visual patterns draw from research on phosphenes and form constants, the geometric structures that spontaneously appear during altered states, whether induced by meditation, psychedelics, or rhythmic stimulation. These include lattices, spirals, tunnels, radial forms, and mandala-like structures that have been documented across cultures and induction methods. Rather than creating arbitrary visuals, Brain Candy uses patterns shown to naturally arise in human visual processing during altered states, potentially making them more readily processed and experientially engaging.<a href="#ref6" class="footnote">[6]</a></p></p>
-            </div>
-
-            <div class="science-card">
-                <h2>Ancient Wisdom, Modern Science</h2>
-                <p>What makes this exploration particularly exciting is how it combines ancient wisdom with modern
-                    science. Traditional practices across cultures have long recognized that different types of rhythmic
-                    stimulation can facilitate different states of consciousness. Now, through advanced neuroimaging and
-                    careful experimental design, we're beginning to understand the underlying mechanisms. Research shows
-                    that specific variations in stimulus patterns can lead to measurable changes in brain network
-                    dynamics and cognitive flexibility. <a href="#ref7" class="footnote">[7]</a></p>
-            </div>
-
-            <div class="science-card">
-                <h2>Join the Journey</h2>
-                <p>Rather than claiming to have decoded all these relationships, Brain Candy invites you to become an
-                    active participant in this investigation. Think of it as a consciousness laboratory where you can
-                    explore how different patterns of stimulation interact with your unique nervous system. By paying
-                    attention to how different candies affect your experience - whether they promote focus, creativity,
-                    relaxation, or other states - you contribute to our collective understanding of these relationships.
-                    <a href="#ref8" class="footnote">[8]</a>
+        <!-- What's different -->
+        <section class="band" id="different">
+            <div class="wrap">
+                <h2 class="center">What Brain Candy does that <span class="yellow">other apps don't</span></h2>
+                <p class="section-intro">
+                    Most meditation apps give you a calm place and some instructions, then leave the hard part to you.
+                    Brain Candy gives your brain a rhythm to follow.
                 </p>
-            </div>
-        </div>
-    </div>
-
-    <div class="reference-section" id="references">
-        <div class="container">
-            <h2 class="text-center mb-4">References & Further Reading</h2>
-            <div class="reference-card">
-                <div class="reference-list">
-                    <div id="ref1">
-                        [1] <br><a href="https://www.nature.com/articles/s42003-023-04474-1" class="reference-link">Distributed harmonic patterns of structure-function dependence orchestrate human consciousness</a>
-                        <div class="mt-2">
-                            Related Talks:
-                            <ul>
-                                <li><a href="https://www.youtube.com/watch?v=JCEYtgbbpxg" class="reference-link">Dr Selen Atasoy: From Harmonics to Enlightenment</a></li>
-                                <li><a href="https://www.youtube.com/watch?v=6e_1mQalqwY" class="reference-link">Dr Joana Cabral: Oscillatory modes as the basis of a brain melody</a></li>
-                                <li><a href="https://www.youtube.com/watch?v=Q3oItpVa9fs" class="reference-link">CYMATICS: Science Vs. Music - Nigel Stanford</a></li>
-                            </ul>
-                        </div>
-                    </div>
-    
-                    <div id="ref2">
-                        [2] <br>
+                <div class="versus">
+                    <div class="card them">
+                        <h3>Other meditation apps</h3>
                         <ul>
-                            <li><a href="https://www.researchgate.net/publication/223382409_Fractal-Cantorian_geometry_Hausdorff_dimension_and_the_fundamental_laws_of_physics" class="reference-link">Fractal–Cantorian geometry, Hausdorff dimension and the fundamental laws of physics</a></li>
-                            <li><a href="https://www.researchgate.net/publication/374154827_Fractals_and_the_Fabric_of_Existence_An_Exploration_through_the_Lens_of_STOEM" class="reference-link">Fractals and the Fabric of Existence: An Exploration through the Lens of STOEM</a></li>
+                            <li>Take sensation away: quiet scenery, soft voice</li>
+                            <li>You practice until your mind settles</li>
+                            <li>The visuals are something to look at</li>
+                            <li>The same session lands the same way every time</li>
                         </ul>
                     </div>
-    
-                    <div id="ref3">
-                        [3] <br>
+                    <div class="card us">
+                        <h3>Brain Candy</h3>
                         <ul>
-                            <li><a href="https://www.researchgate.net/publication/378898638_Fractal_Fluency_Processing_of_Fractal_Stimuli_Across_Sight_Sound_and_Touch" class="reference-link">Fractal Fluency: Processing of Fractal Stimuli Across Sight, Sound, and Touch</a></li>
-                        </ul>
-                    </div>
-    
-                    <div id="ref4">
-                        [4] <br>
-                        <ul>
-                            <li><a href="https://www.semanticscholar.org/paper/Editorial%253A-Sensory-Processing-Across-the-Lifespan%253A-Miller-Marco/8832a09e6978adf058b55c1d598cfdd729948d8b" class="reference-link">Sensory Processing Across the Lifespan</a></li>
-                            <li><a href="https://www.sciencedirect.com/science/article/pii/S1364661324000342" class="reference-link">Aphantasia and hyperphantasia: exploring imagery vividness extremes</a></li>
-                            <li><a href="https://www.sciencedirect.com/topics/psychology/sensory-processing" class="reference-link">Sensory Processing</a></li>
-                        </ul>
-                    </div>
-    
-                    <div id="ref5">
-                        [5] <br>
-                        <ul>
-                            <li><a href="https://direct.mit.edu/imag/article/doi/10.1162/imag_a_00033/118034/Flicker-light-stimulation-induces-thalamocortical" class="reference-link">Flicker light stimulation induces thalamocortical hyperconnectivity</a></li>
-                            <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10198548/" class="reference-link">Binaural beats to entrain the brain?</a></li>
-                        </ul>
-                    </div>
-    
-                    <div id="ref6">
-                        [6] <br>
-                        <ul>
-                            <li><a href="https://philarchive.org/rec/KEPTAU-5" class="reference-link">Keppel Hesselink, J. M. (2025). Toward an Updated Classification of Phosphene Forms: Integrating Subjective Reports, Form Constants, and Closed-Eye Visual Grading into the Yoga of Inner Light. PhilArchive.</a></li>
-                        </ul>
-                    </div>
-    
-                    <div id="ref7">
-                        [7] <br>
-                        <ul>
-                            <li><a href="https://www.mdpi.com/2813-9844/6/2/36" class="reference-link">Exploring the Therapeutic Potential of Virtual Reality</a></li>
-                            <li><a href="https://www.sciencedirect.com/science/article/pii/S0028390822003598" class="reference-link">More than meets the eye: The role of sensory dimensions in psychedelic brain dynamics</a></li>
-                        </ul>
-                    </div>
-    
-                    <div id="ref8">
-                        [8] <br>
-                        <ul>
-                            <li><a href="https://qri.org/blog/cessation-simulations#coupling-kernels" class="reference-link">Towards Computational Simulations of Cessation</a></li>
-                            <li><a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.1073235/full" class="reference-link">Cyberdelics in context</a></li>
+                            <li>Adds sensation: rhythmic light, sound, and touch</li>
+                            <li>The rhythm does the work, and your brain follows it</li>
+                            <li>The strobing makes your own brain generate patterns</li>
+                            <li>Tunable, so you can find what works for your brain</li>
                         </ul>
                     </div>
                 </div>
+                <p class="pull">Think of it as the <span class="pink">anti</span>-sensory-deprivation tank.</p>
             </div>
+        </section>
+
+        <!-- The science -->
+        <section id="science">
+            <div class="wrap">
+                <h2 class="center">The <span class="mint">science</span> in four senses</h2>
+                <p class="section-intro">
+                    Each of these modalities has a basis in neuroscience research, showing the ability to modulate brain activity and subjective experience.<sup><a href="#ref1">1</a></sup>
+                </p>
+
+                <!-- Flicker -->
+                <div class="split">
+                    <figure class="ph">
+                        <div class="art wash-b"></div>
+                        <figcaption><small>Placeholder art</small>Flicker: light pulses and matching brainwaves</figcaption>
+                    </figure>
+                    <div>
+                        <span class="tag t-pink">Light</span>
+                        <h3>Flicker light stimulation</h3>
+                        <p>
+                            <strong>Flicker light stimulation (FLS)</strong> involves presenting flashing light at specific frequencies to influence the brain.
+                            Decades of research show that rhythmic photic stimulation can "drive" brainwave activity at the flicker frequency, a phenomenon first noted in the 1920s with EEG recordings.<sup><a href="#ref2">2</a></sup>
+                        </p>
+                        <p>
+                            In the 1950s, neuroscientist Grey Walter found that flickering light can dramatically alter states of consciousness and synchronously entrain neural firing across the cortex.
+                            This is <em>photic driving</em>: the brain's electrical rhythms phase-lock to the external light pulses.
+                        </p>
+                        <p>
+                            Beyond the measurable entrainment, FLS triggers remarkable subjective effects. People consistently report <strong>transient visual hallucinations</strong>: dynamic geometric patterns and colors "seen" in the mind's eye.<sup><a href="#ref3">3</a></sup>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sound -->
+                <div class="split flip">
+                    <figure class="ph">
+                        <div class="art wash-c"></div>
+                        <figcaption><small>Placeholder art</small>Binaural beats: two tones, one in each ear</figcaption>
+                    </figure>
+                    <div>
+                        <span class="tag t-blue">Sound</span>
+                        <h3>Binaural beats</h3>
+                        <p>
+                            <strong>Binaural beats</strong> are an auditory illusion created when two slightly different tones are presented separately to each ear.
+                            You perceive a single fluctuating "beat" equal to the difference between them, and that phantom beat can correspond to brainwave bands, potentially entraining brainwaves in a manner similar to flicker.<sup><a href="#ref6">6</a></sup>
+                        </p>
+                        <p>
+                            Early research produced mixed results, but several studies have shown positive outcomes on cognition and mood.
+                            One randomized controlled trial found that music embedded with binaural beats significantly lowered anxiety in patients undergoing high-stress medical procedures.<sup><a href="#ref7">7</a></sup>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Touch -->
+                <div class="split">
+                    <figure class="ph">
+                        <div class="art wash-a"></div>
+                        <figcaption><small>Placeholder art</small>Haptics: controllers pulsing in the hands</figcaption>
+                    </figure>
+                    <div>
+                        <span class="tag t-mint">Touch</span>
+                        <h3>Haptic pulses</h3>
+                        <p>
+                            <strong>Haptic pulses</strong> add the sense of touch. Recent research reveals that rhythmic vibration at specific frequencies can evoke corresponding brain responses.<sup><a href="#ref8">8</a></sup>
+                        </p>
+                        <p>
+                            In VR, touch is a reality anchor. When your body feels synchronized with what you see and hear, the brain's multisensory integration creates a stronger sense that "this is real."<sup><a href="#ref9">9</a></sup>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Together -->
+                <div class="split flip">
+                    <figure class="ph">
+                        <div class="art wash-b"></div>
+                        <figcaption><small>Placeholder art</small>All three senses pulsing in time</figcaption>
+                    </figure>
+                    <div>
+                        <span class="tag t-yellow">All together</span>
+                        <h3>Neural resonance and synergy</h3>
+                        <p>
+                            Combining flickering light, binaural sound, and haptic feedback is not just a sum of parts. Brain Candy's core idea is <strong>multisensory integration</strong>: by stimulating multiple senses with coherent rhythms, the app aims to produce an effect greater than any modality alone.<sup><a href="#ref4">4</a></sup>
+                        </p>
+                        <p>
+                            Each modality reinforces the others. The slight quiver you feel in your hands can make the pulsing visuals seem more tangible, and the sound seems to penetrate deeper when you feel a matching vibration.
+                            When senses agree, the brain turns up the salience of the perception.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Form constants -->
+        <section class="band" id="patterns">
+            <div class="wrap">
+                <h2 class="center">The patterns are <span class="pink">yours</span></h2>
+                <p class="section-intro">
+                    When the brain is stimulated by flickering light, what you see is not random chaos but structured geometry.
+                    In the 1920s, psychologist <strong>Heinrich Klüver</strong> catalogued four recurring themes he called the "form constants."<sup><a href="#ref3">3</a></sup>
+                    Look for them in your own sessions.
+                </p>
+                <div class="grid-4 forms">
+                    <div>
+                        <figure class="ph square"><div class="art tunnel"></div></figure>
+                        <p class="label pink">Tunnels</p>
+                        <p class="sub">Funnels and cones in perspective</p>
+                    </div>
+                    <div>
+                        <figure class="ph square"><div class="art spiral"><svg id="spiralArt" viewBox="-100 -100 200 200" aria-hidden="true"></svg></div></figure>
+                        <p class="label lilac">Spirals</p>
+                        <p class="sub">Turning, unfurling, drawing you in</p>
+                    </div>
+                    <div>
+                        <figure class="ph square"><div class="art lattice"></div></figure>
+                        <p class="label blue">Lattices</p>
+                        <p class="sub">Grids, honeycombs, checkerboards</p>
+                    </div>
+                    <div>
+                        <figure class="ph square"><div class="art cobweb"></div></figure>
+                        <p class="label yellow">Cobwebs</p>
+                        <p class="sub">Fine radiating threads</p>
+                    </div>
+                </div>
+                <p class="section-intro" style="margin: 40px auto 0;">
+                    Research found that certain frequencies maximize the vividness of these visuals: around <strong>10 Hz</strong>, in the alpha range, produced the most intense geometric imagery.<sup><a href="#ref2">2</a></sup>
+                    Some Brain Candy scenes use pure strobing, where any pattern you see is generated by your own brain. Others layer in artwork informed by the same catalogued forms.
+                </p>
+            </div>
+        </section>
+
+        <!-- How to use it -->
+        <section id="use">
+            <div class="wrap">
+                <h2 class="center">How to <span class="blue">use it</span></h2>
+                <p class="section-intro">
+                    Every brain is unique, so think of Brain Candy as a toolkit for <strong>experiential self-experimentation</strong>.<sup><a href="#ref11">11</a></sup>
+                    Here is a good way in.
+                </p>
+
+                <div class="steps">
+                    <div class="card step">
+                        <h3>Get comfortable</h3>
+                        <p class="muted">Use Brain Candy seated or lying down. Consider having someone nearby the first time.</p>
+                    </div>
+                    <div class="card step">
+                        <h3>Headphones on, controllers in hand</h3>
+                        <p class="muted">Binaural beats need a separate tone in each ear, and the haptic pulses arrive through your hands.</p>
+                    </div>
+                    <div class="card step">
+                        <h3>Keep your eyes open</h3>
+                        <p class="muted">Most strobe lamps are made for closed eyes. Brain Candy is designed for open eyes, so let your gaze go soft and let the light come to you.</p>
+                    </div>
+                    <div class="card step">
+                        <h3>Pick a candy and start gentle</h3>
+                        <p class="muted">Each scene is a different mix of flicker, pattern, and sound. Begin with a gentler one and a short session. You control scene and intensity, and you can stop at any time.</p>
+                    </div>
+                    <div class="card step">
+                        <h3>Settle in</h3>
+                        <p class="muted">Five minutes is enough for a wind-down. The average session is about twenty. Give the rhythm a few minutes to take hold before you judge it.</p>
+                    </div>
+                    <div class="card step">
+                        <h3>Notice, then experiment</h3>
+                        <p class="muted">How do you feel afterward: calmer, sharper, more awake? Try another scene, or randomize the parameters, and compare. That immediate feedback is how you find what works for you.</p>
+                    </div>
+                </div>
+
+                <figure class="ph wide" style="margin-top: 40px;">
+                    <div class="art wash-c"></div>
+                    <figcaption><small>Placeholder art</small>In-app screenshot: choosing a scene and its settings</figcaption>
+                </figure>
+
+                <h3 class="center" style="margin-top: 64px; font-size: 1.8rem;">A few ways people use it</h3>
+                <div class="grid-3" style="margin-top: 24px;">
+                    <div class="card recipe">
+                        <p class="when">Morning</p>
+                        <h3>Clear the fog</h3>
+                        <p class="muted">One user might find that a 10-minute alpha session in the morning leaves them feeling clear-headed and positive for the day.</p>
+                    </div>
+                    <div class="card recipe">
+                        <p class="when">After a long day</p>
+                        <h3>Quiet the loops</h3>
+                        <p class="muted">A program tuned for calming, with soft pulsing light, a soothing theta beat, and slow wave-like vibrations, can ease a racing mind into a slower rhythm.</p>
+                    </div>
+                    <div class="card recipe">
+                        <p class="when">Evening</p>
+                        <h3>Wind down</h3>
+                        <p class="muted">Another might prefer an evening theta session to wind down toward sleep.</p>
+                    </div>
+                </div>
+
+                <p class="note">
+                    Brain Candy uses intense strobing light and is not safe for everyone. Do not use it if you have epilepsy or a history of seizures, and stop immediately if you feel uncomfortable.
+                    <a href="warning.html">Read the full seizure warning</a>.
+                </p>
+            </div>
+        </section>
+
+        <!-- Where the research is heading -->
+        <section class="band" id="research">
+            <div class="narrow">
+                <h2>Where the research is <span class="lilac">heading</span></h2>
+                <p>
+                    In recent years, flicker has gained attention as a non-invasive way to influence brain function. A striking example is <strong>40 Hz gamma-frequency flicker</strong>, which has shown therapeutic potential in Alzheimer's disease models.<sup><a href="#ref4">4</a></sup>
+                    Researchers from MIT found that gamma-frequency stimulation not only entrains local neural firing but engages immune cells and vascular responses that clear toxic proteins,<sup><a href="#ref5">5</a></sup> and a 2023 study showed similar effects from 40 Hz vibration.<sup><a href="#ref8">8</a></sup>
+                </p>
+                <p>
+                    Rhythmic light at alpha frequencies has also been studied for its effect on mood.<sup><a href="#ref10">10</a></sup>
+                    The sense of awe and the shift in perspective can help shake negative thought patterns: a brief non-ordinary state can show that different mind states are accessible, or at least offer a break from rumination.
+                </p>
+                <p class="muted">
+                    Brain Candy is an experiential app, not a certified medical treatment, and it doesn't make therapeutic claims. Its core elements align with techniques being studied in research settings, and individual responses vary.
+                </p>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="final">
+            <div class="wrap">
+                <h2>Ready to <span class="yellow">try it?</span></h2>
+                <p style="font-size: 1.3rem; margin-bottom: 28px;">Brain Candy is $9.99 on Meta Quest and Steam.</p>
+                <div class="cta-row">
+                    <a class="btn blue-btn" href="https://vr.meta.me/s/1P1LyTfJlutPQR4">Get it on Meta Quest</a>
+                    <a class="btn" href="https://store.steampowered.com/app/4055330/Brain_Candy/">Get it on Steam</a>
+                    <a class="btn ghost" href="app/index.html">Try the live preview</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- References -->
+        <section class="refs" id="references">
+            <div class="wrap">
+                <h2>References &amp; further reading</h2>
+                <ol>
+                    <li id="ref1"><a href="https://dreamachine.world/2022/03/21/the-science-behind-dreamachine/">The Science Behind Dreamachine</a></li>
+                    <li id="ref2"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10089352/">Effect of frequency and rhythmicity on flicker light-induced hallucinatory phenomena</a></li>
+                    <li id="ref3"><a href="https://commons.wikimedia.org/wiki/File:Kl%C3%BCver%27s_Form_Constants.jpg">Klüver's Form Constants: visual patterns from altered states</a></li>
+                    <li id="ref4"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6774262/">Multi-sensory gamma stimulation ameliorates Alzheimer's-associated pathology and improves cognition</a></li>
+                    <li id="ref5"><a href="https://picower.mit.edu/news/40-hz-vibrations-reduce-alzheimers-pathology-symptoms-mouse-models">40 Hz vibrations reduce Alzheimer's pathology, symptoms in mouse models</a></li>
+                    <li id="ref6"><a href="https://pubmed.ncbi.nlm.nih.gov/29222722/">Binaural auditory beats affect long-term memory</a></li>
+                    <li id="ref7"><a href="https://www.liebertpub.com/doi/abs/10.1089/jicm.2023.0804">Effect of Binaural Beats on Anxiety and Tolerance in Patients Undergoing Medical Procedures</a></li>
+                    <li id="ref8"><a href="https://www.frontiersin.org/journals/aging-neuroscience/articles/10.3389/fnagi.2023.1129510/full">Vibrotactile stimulation at gamma frequency mitigates pathology related to neurodegeneration</a></li>
+                    <li id="ref9"><a href="https://www.mdpi.com/2813-2084/4/1/3">Enhancing Presence, Immersion, and Interaction in Multisensory Experiences Through Touch and Haptic Feedback</a></li>
+                    <li id="ref10"><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0145374">Rhythmical Photic Stimulation at Alpha Frequencies Produces Antidepressant-Like Effects</a></li>
+                    <li id="ref11"><a href="https://www.frontiersin.org/psychology/articles/10.3389/fpsyg.2021.764068/full">Personalized Theta and Beta Binaural Beats for Brain Entrainment</a></li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            &copy; 2024, Developed by: Brain Candy LLC. All rights reserved.
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="eula.html">Terms of Service</a>
+            <a href="main.html">Home</a>
         </div>
-    </div>
+    </footer>
 
-    <!-- Floating Support Chat Button -->
-    <div style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;">
-        <a href="chatbot.html" style="
-            background: linear-gradient(135deg, #8ebb05, #a8d905);
-            color: white;
-            padding: 15px 20px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            box-shadow: 0 4px 15px rgba(142, 187, 5, 0.4);
-            transition: transform 0.2s, box-shadow 0.2s;
-            display: block;
-            text-align: center;
-            min-width: 120px;
-        " onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 6px 20px rgba(142, 187, 5, 0.6)';" 
-           onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 15px rgba(142, 187, 5, 0.4)';">
-            💬 Support Chat
-        </a>
-    </div>
-
-    <div class="footer">
-        <p>&copy; 2024, Developed by: Brain Candy LLC. All rights
-            reserved.</p>
-    </div>
-
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-
-    <!-- Modal functionality -->
     <script>
-        // Get the modal
-        var modal = document.getElementById("imageModal");
-        
-        // Get the image and insert it inside the modal
-        var img = document.getElementById("posterImage");
-        var modalImg = document.getElementById("modalImage");
-        
-        img.onclick = function(){
-            modal.style.display = "block";
-            modalImg.src = this.src;
-        }
-        
-        // Get the <span> element that closes the modal
-        var span = document.getElementsByClassName("close")[0];
-        
-        // When the user clicks on <span> (x), close the modal
-        span.onclick = function() { 
-            modal.style.display = "none";
-        }
-        
-        // When the user clicks anywhere outside of the image, close the modal
-        modal.onclick = function(event) {
-            if (event.target == modal) {
-                modal.style.display = "none";
+        (function () {
+            // Mobile menu
+            var toggle = document.querySelector('.nav-toggle');
+            var nav = document.getElementById('nav');
+            toggle.addEventListener('click', function () {
+                var open = nav.classList.toggle('open');
+                toggle.setAttribute('aria-expanded', open);
+            });
+            nav.addEventListener('click', function (e) {
+                if (e.target.closest('a')) {
+                    nav.classList.remove('open');
+                    toggle.setAttribute('aria-expanded', false);
+                }
+            });
+
+            // Placeholder spiral for the form-constants row
+            var svg = document.getElementById('spiralArt');
+            if (svg) {
+                var d = '';
+                for (var i = 0; i <= 720; i++) {
+                    var t = i / 720 * Math.PI * 2 * 5.5;
+                    var r = 2 + i / 720 * 96;
+                    d += (i ? 'L' : 'M') + (r * Math.cos(t)).toFixed(1) + ' ' + (r * Math.sin(t)).toFixed(1);
+                }
+                var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                p.setAttribute('d', d);
+                p.setAttribute('fill', 'none');
+                p.setAttribute('stroke', '#c3a6ff');
+                p.setAttribute('stroke-width', '7');
+                p.setAttribute('stroke-linecap', 'round');
+                svg.appendChild(p);
             }
-        }
+        })();
     </script>
 </body>
 
