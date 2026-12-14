@@ -3,441 +3,466 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>brain candy!</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>brain candy! The only VR app powered by stroboscopic light</title>
+    <meta name="description" content="Brain Candy is the only VR app built on stroboscopic light stimulation, flickering light shown to create noticeable altered states of consciousness.">
     <link rel="icon" type="image/png" href="src/images/BrainCandyIcon_64.png">
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <style>
-        /* Font Faces */
-        @font-face {
-            font-family: 'Carbon Block';
-            src: url('src/fonts/Alba_modified.ttf') format('truetype');
+        :root {
+            --plum: #1c0a2d;
+            --plum-2: #2a1145;
+            --plum-3: #3a1a5c;
+            --pink: #ff8ccf;
+            --blue: #6fd0ff;
+            --lilac: #c3a6ff;
+            --yellow: #ffe66d;
+            --mint: #8ff0c4;
+            --text: #fff5fb;
+            --muted: #d6c4ea;
+            --nav-h: 64px;
+            --radius: 28px;
         }
 
-        /* Base Styles */
+        * { box-sizing: border-box; }
+
         html {
-            overflow-x: hidden;
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(var(--nav-h) + 16px);
         }
 
         body {
-            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            font-family: 'Nunito', system-ui, sans-serif;
+            font-size: 1.125rem;
+            line-height: 1.65;
+            color: var(--text);
+            background: var(--plum);
             overflow-x: hidden;
         }
 
-        h1, h2, h3 {
-            font-family: 'Carbon Block', sans-serif;
+        h1, h2, h3, .display {
+            font-family: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+            line-height: 1.1;
+            margin: 0 0 0.5em;
         }
 
-        p {
-            font-size: 1.2rem;
-        }
+        h1 { font-size: clamp(2.3rem, 5.6vw, 4.2rem); font-weight: 800; }
+        h2 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 800; }
+        h3 { font-size: 1.5rem; font-weight: 700; }
+        p { margin: 0 0 1em; }
+        a { color: var(--blue); }
+        img, video { max-width: 100%; display: block; }
 
-        /* Fix Bootstrap row negative margins */
-        .row {
-            margin-left: 0;
-            margin-right: 0;
-        }
+        .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+        .narrow { width: min(780px, 100% - 40px); margin-inline: auto; }
+        .center { text-align: center; }
+        .muted { color: var(--muted); }
 
-        /* Hero Section */
-        .hero {
-            background-image: url('src/images/BC_BG.jpg');
-            background-size: 512px;
-            background-position: center;
-            background-repeat: repeat;
-            color: white;
-            text-align: center;
-            padding: 0;
-            margin: 0;
-            position: relative;
-        }
+        .pink { color: var(--pink); }
+        .blue { color: var(--blue); }
+        .lilac { color: var(--lilac); }
+        .yellow { color: var(--yellow); }
+        .mint { color: var(--mint); }
 
-        .hero::before {
-            content: "";
-            position: absolute;
+        /* ---------- Top bar ---------- */
+        .topbar {
+            position: sticky;
             top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            height: var(--nav-h);
+            background: rgba(28, 10, 45, 0.86);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 2px solid rgba(195, 166, 255, 0.25);
         }
 
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            padding: 50px 20px;
-        }
-
-        .hero-content .btn {
-            margin: 10px;
-            padding: 12px 24px;
-            border-radius: 50px;
-            border: none;
-            transition: transform 0.2s, opacity 0.2s;
-            font-weight: 600;
-        }
-
-        .hero-content .btn:hover {
-            transform: scale(1.05);
-            opacity: 0.9;
-        }
-
-        /* Individual button colors */
-        .hero-content .btn:nth-child(1) {
-            background-color: #FF00FF;
-        }
-
-        .hero-content .btn:nth-child(2) {
-            background-color: #00FFFF;
-            color: #000;
-        }
-
-        .hero-content .btn:nth-child(3) {
-            background-color: #FF3366;
-        }
-
-        .hero-content .btn:nth-child(4) {
-            background-color: #33CCFF;
-        }
-
-        .hero-content .btn:nth-child(5) {
-            background-color: #8ebb05;
-        }
-
-        .hero-content .btn:nth-child(6) {
-            background-color: #ff0000;
-        }
-
-        /* Splash Hero */
-        .splash-hero {
-            position: relative;
-            min-height: 45vh;
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
+        .topbar .wrap {
+            height: 100%;
             display: flex;
             align-items: center;
+            gap: 18px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 800;
+            font-size: 1.45rem;
+            white-space: nowrap;
+        }
+
+        .brand img { width: 36px; height: 36px; }
+        .brand .b1 { color: var(--lilac); }
+        .brand .b2 { color: var(--blue); }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-left: auto;
+        }
+
+        .nav a, .nav summary {
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: var(--text);
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            list-style: none;
+            white-space: nowrap;
+        }
+
+        .nav summary::-webkit-details-marker { display: none; }
+        .nav a:hover, .nav summary:hover, .nav details[open] summary { background: rgba(195, 166, 255, 0.2); }
+
+        .nav details { position: relative; }
+
+        .nav .menu {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 10px);
+            min-width: 200px;
+            padding: 10px;
+            display: grid;
+            background: var(--plum-2);
+            border: 2px solid rgba(195, 166, 255, 0.35);
+            border-radius: 20px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        .nav .menu a { border-radius: 12px; }
+
+        .nav-toggle {
+            display: none;
+            margin-left: auto;
+            width: 44px;
+            height: 44px;
+            border: 0;
+            border-radius: 14px;
+            background: rgba(195, 166, 255, 0.2);
+            color: var(--text);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        /* ---------- Candy buttons ---------- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
             justify-content: center;
-            overflow: hidden;
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            max-width: 100vw;
-        }
-
-        .splash-hero::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-        }
-
-        .splash-content {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-            color: white;
-            max-width: 1000px;
-            padding: 40px 20px;
-        }
-
-        /* Features Section */
-        .features {
-            background-image: url('src/images/BCBG_02.jpg');
-            background-size: 512px;
-            padding: 50px 20px;
-        }
-
-        .feature-img {
-            max-width: 100%;
-            height: auto;
-            margin-bottom: 20px;
-        }
-
-        .feature-video-wrapper {
-            position: relative;
-            width: 100%;
-            padding-top: 56.25%;
-            margin-bottom: 20px;
-        }
-
-        .feature-video {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /* Content Section */
-        .content-section {
-            background-image: url('src/images/BCBG_02.jpg');
-            background-size: 512px;
-            background-position: center;
-            background-repeat: repeat;
-            padding: 50px 20px;
-        }
-
-        .content-image {
-            max-width: 100%;
-            height: auto;
-            width: 100%;
-            margin-bottom: 20px;
-            object-fit: contain;
-        }
-
-        /* Video Container */
-        .video-container {
-            position: relative;
-            width: 100%;
-            max-width: 720px;
-            height: auto;
-            max-height: 405px;
-            margin: 0 auto;
-        }
-
-        .video-container iframe {
-            width: 100%;
-            height: 100%;
-            aspect-ratio: 16/9;
-        }
-
-        /* Rainbow Text */
-        .rainbow-text {
-            font-size: 12em;
+            gap: 8px;
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
             line-height: 1;
-            margin-bottom: 10px;
+            padding: 16px 30px 14px;
+            border-radius: 999px;
+            text-decoration: none;
+            color: #24103a;
+            background: var(--pink);
+            box-shadow: 0 6px 0 #c2549a, 0 14px 26px rgba(0, 0, 0, 0.3);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
         }
 
-        .rainbow-text span:nth-child(1) { color: #f42335; }
-        .rainbow-text span:nth-child(2) { color: #2ef366; }
-        .rainbow-text span:nth-child(3) { color: #32a4f1; }
-        .rainbow-text span:nth-child(4) { color: #f5f50d; }
-        .rainbow-text span:nth-child(5) { color: #f727f7; }
-        .rainbow-text span:nth-child(6) { color: #1eeaea; }
-        .rainbow-text span:nth-child(7) { color: #f45e2b; }
-        .rainbow-text span:nth-child(8) { color: #a529f8; }
-        .rainbow-text span:nth-child(9) { color: #22e9e9; }
-        .rainbow-text span:nth-child(10) { color: #ee2ea1; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #c2549a; }
+        .btn.blue-btn { background: var(--blue); box-shadow: 0 6px 0 #3795c6, 0 14px 26px rgba(0, 0, 0, 0.3); color: #0c2740; }
+        .btn.blue-btn:active { box-shadow: 0 2px 0 #3795c6; }
+        .btn.small { font-size: 1.02rem; padding: 10px 18px 8px; box-shadow: 0 4px 0 #c2549a; }
+        .btn.ghost {
+            background: transparent;
+            color: var(--text);
+            box-shadow: inset 0 0 0 2px rgba(195, 166, 255, 0.6);
+        }
+        .btn.ghost:hover { background: rgba(195, 166, 255, 0.15); }
+
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ---------- Hero ---------- */
+        .banner {
+            height: clamp(200px, 30vw, 430px);
+            background: url('src/images/splash_wide.jpg') center / cover no-repeat;
+            border-bottom-left-radius: 50% 26px;
+            border-bottom-right-radius: 50% 26px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 44px 0 72px;
+            background:
+                radial-gradient(60% 60% at 15% 20%, rgba(255, 140, 207, 0.18), transparent 70%),
+                radial-gradient(55% 60% at 88% 35%, rgba(111, 208, 255, 0.16), transparent 70%);
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.04em;
+            color: #24103a;
+            background: var(--yellow);
+            padding: 5px 16px 3px;
+            border-radius: 999px;
+            transform: rotate(-2deg);
+            margin-bottom: 18px;
+        }
+
+        .hero h1 { max-width: 15ch; margin-inline: auto; }
+
+        .hero .lede {
+            font-size: clamp(1.15rem, 2vw, 1.4rem);
+            max-width: 46ch;
+            margin: 0 auto 28px;
+            color: var(--muted);
+        }
+
+        .hero .lede strong { color: var(--text); }
+
+        .price {
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin: 18px 0 0;
+        }
+
+        .fineprint { font-size: 0.98rem; color: var(--muted); margin-top: 10px; }
+        .fineprint a { color: var(--muted); }
+
+        .press {
+            margin-top: 34px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 22px;
+            justify-content: center;
+            align-items: baseline;
+            color: var(--muted);
+        }
+
+        .press a {
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text);
+            text-decoration: none;
+            border-bottom: 3px solid var(--pink);
+        }
+
+        /* ---------- Sections ---------- */
+        section { padding: 80px 0; }
+        .band { background: var(--plum-2); }
+        .section-intro { max-width: 60ch; margin: 0 auto 44px; text-align: center; color: var(--muted); }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+
+        .card {
+            background: var(--plum-3);
+            border-radius: var(--radius);
+            padding: 28px;
+        }
+
+        .band .card { background: rgba(255, 255, 255, 0.07); }
+        .card p:last-child { margin-bottom: 0; }
+
+        /* Difference */
+        .versus { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; align-items: stretch; }
+
+        .versus .them {
+            background: transparent;
+            border: 2px dashed rgba(214, 196, 234, 0.4);
+            color: var(--muted);
+        }
+
+        .versus .us {
+            background: linear-gradient(135deg, #ff8ccf, #c3a6ff 55%, #6fd0ff);
+            color: #24103a;
+            transform: rotate(1deg);
+            box-shadow: 0 20px 50px rgba(255, 140, 207, 0.25);
+        }
+
+        .versus .us a { color: #24103a; font-weight: 700; }
+        .versus ul { margin: 0; padding: 0; list-style: none; }
+        .versus li { padding: 8px 0 8px 34px; position: relative; font-weight: 600; }
+        .versus li::before { position: absolute; left: 0; top: 7px; font-size: 1.2rem; }
+        .versus .them li::before { content: "~"; font-weight: 800; left: 8px; }
+        .versus .us li::before { content: "✦"; }
+
+        /* Steps */
+        .step { text-align: center; }
+
+        .step .num {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 16px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 800;
+            font-size: 2rem;
+            line-height: 1;
+            padding-top: 4px;
+            color: #24103a;
+        }
+
+        .step:nth-child(1) .num { background: var(--pink); }
+        .step:nth-child(2) .num { background: var(--yellow); }
+        .step:nth-child(3) .num { background: var(--blue); }
+
+        /* Media */
+        .video-frame {
+            width: min(900px, 100%);
+            margin-inline: auto;
+            aspect-ratio: 16 / 9;
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 4px solid var(--lilac);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+        .media {
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 18px;
+        }
+
+        .thumb {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            flex: none;
+            border: 4px solid var(--lilac);
+        }
+
+        .science-card { display: flex; gap: 22px; align-items: flex-start; }
+        .science-card:nth-child(2) .thumb { border-color: var(--pink); }
+        .science-card:nth-child(3) .thumb { border-color: var(--blue); }
+        .science-card:nth-child(4) .thumb { border-color: var(--yellow); }
+
+        /* Reviews */
+        .stars { color: var(--yellow); letter-spacing: 3px; font-size: 1.2rem; margin-bottom: 10px; }
+        .review p { font-style: italic; }
+        .review .who { font-style: normal; font-family: 'Baloo 2', sans-serif; font-weight: 700; color: var(--blue); }
+        .review:nth-child(1) { transform: rotate(-1deg); }
+        .review:nth-child(3) { transform: rotate(1deg); }
+
+        /* About */
+        .about p { font-size: 1.2rem; }
+
+        /* Final CTA */
+        .final {
+            text-align: center;
+            background:
+                linear-gradient(rgba(28, 10, 45, 0.72), rgba(28, 10, 45, 0.72)),
+                url('src/images/splash_wide.jpg') center / cover no-repeat;
+        }
+
+        .warning {
+            margin: 36px auto 0;
+            max-width: 620px;
+            padding: 16px 22px;
+            border-radius: 20px;
+            background: rgba(28, 10, 45, 0.8);
+            border: 2px solid #ff6b81;
+            font-size: 1rem;
+        }
+
+        .warning a { color: #ff9aa9; font-weight: 700; }
 
         /* Footer */
-        .footer {
-            background-color: #222;
-            color: white;
-            text-align: center;
-            padding: 20px;
+        footer {
+            background: #12061d;
+            padding: 56px 0 36px;
+            font-size: 1rem;
         }
 
-        /* Animations */
-        @keyframes glow {
-            from { filter: drop-shadow(0 0 10px rgba(255, 0, 255, 0.5)); }
-            to { filter: drop-shadow(0 0 25px rgba(0, 255, 255, 0.8)); }
+        .foot-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-bottom: 36px; }
+        footer h3 { font-size: 1.15rem; margin-bottom: 10px; }
+        footer ul { list-style: none; margin: 0; padding: 0; }
+        footer li { padding: 3px 0; }
+        footer a { color: var(--muted); text-decoration: none; }
+        footer a:hover { color: var(--text); text-decoration: underline; }
+        .legal { border-top: 1px solid rgba(214, 196, 234, 0.2); padding-top: 22px; color: var(--muted); text-align: center; }
+        .legal a { margin: 0 8px; }
+
+        .chat-fab {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 90;
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 700;
+            padding: 12px 18px 10px;
+            border-radius: 999px;
+            color: #12300a;
+            background: var(--mint);
+            text-decoration: none;
+            box-shadow: 0 4px 0 #4fb98a, 0 10px 24px rgba(0, 0, 0, 0.35);
         }
 
-        /* Mobile Responsive Design */
-        @media (max-width: 768px) {
-            .rainbow-text {
-                font-size: 4em !important;
-                line-height: 0.9;
-                margin-bottom: 15px;
+        /* ---------- Responsive ---------- */
+        @media (max-width: 900px) {
+            .nav-toggle { display: block; }
+
+            .nav {
+                display: none;
+                position: absolute;
+                top: var(--nav-h);
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 2px;
+                padding: 12px 20px 20px;
+                background: var(--plum-2);
+                border-bottom: 2px solid rgba(195, 166, 255, 0.25);
+                max-height: calc(100vh - var(--nav-h));
+                overflow-y: auto;
             }
-            
-            .hero h1 {
-                font-size: 1.8rem !important;
-                margin-bottom: 20px;
-                line-height: 1.3;
-            }
-            
-            .hero p {
-                font-size: 1.2rem !important;
-            }
-            
-            h3 {
-                font-size: 1.4rem;
-            }
-            
-            p {
-                font-size: 1rem !important;
-            }
-            
-            .hero-content {
-                padding: 30px 15px;
-            }
-            
-            .hero-content .btn {
-                margin: 8px 5px;
-                padding: 12px 20px;
-                font-size: 0.9rem;
-                display: inline-block;
-                width: auto;
-                min-width: 120px;
-            }
-            
-            .col-12 .btn[href*="meta.com"] {
-                font-size: 1.5rem !important;
-                padding: 18px 25px !important;
-                margin: 10px 0 !important;
-            }
-            
-            .row .col-md-4 {
-                margin-bottom: 20px;
-            }
-            
-            .row .col-md-4 > div {
-                margin-bottom: 15px !important;
-                padding: 15px !important;
-            }
-            
-            .row .col-md-4 p {
-                font-size: 0.85rem !important;
-            }
-            
-            .col-md-4 > div[style*="background: rgba"] {
-                margin-bottom: 25px;
-                padding: 20px !important;
-            }
-            
-            .col-md-4 h3 {
-                font-size: 1.2rem !important;
-                margin-bottom: 15px !important;
-            }
-            
-            .features {
-                padding: 30px 15px;
-            }
-            
-            .features .col-md-4 {
-                margin-bottom: 30px;
-            }
-            
-            .feature-video-wrapper {
-                padding-top: 0;
-                min-height: 250px;
-            }
-            
-            .video-container {
-                margin: 20px 0;
-                max-width: 100% !important;
-            }
-            
-            .content-section {
-                padding: 30px 15px;
-            }
-            
-            .content-image {
-                margin-bottom: 15px;
-            }
-            
-            .content-section .col-lg-10 > div {
-                padding: 25px !important;
-                margin-bottom: 20px !important;
-            }
-            
-            .content-section p {
-                font-size: 1rem !important;
-                line-height: 1.6 !important;
-            }
-            
-            .col-lg-10.mx-auto > div {
-                padding: 20px !important;
-                margin-bottom: 30px !important;
-            }
-            
-            .col-lg-10.mx-auto p {
-                font-size: 1.1rem !important;
-                line-height: 1.4 !important;
-            }
-            
-            div[style*="position: fixed"] {
-                bottom: 15px !important;
-                right: 15px !important;
-            }
-            
-            div[style*="position: fixed"] a {
-                padding: 12px 16px !important;
-                font-size: 0.9rem !important;
-                min-width: 100px !important;
-            }
-            
-            .row[style*="margin-top"] {
-                margin-top: 30px !important;
-            }
-            
-            .footer {
-                padding: 20px 15px;
-                font-size: 0.9rem;
-            }
+
+            .nav.open { display: flex; }
+            .nav a, .nav summary { font-size: 1.2rem; padding: 10px 14px; }
+            .nav .menu { position: static; border: 0; box-shadow: none; padding: 0 0 0 16px; background: none; }
+            .nav .btn { margin-top: 10px; }
+
+            section { padding: 56px 0; }
+            .grid-3, .grid-2, .versus { grid-template-columns: 1fr; }
+            .versus .us, .review:nth-child(n) { transform: none; }
+            .foot-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
-        @media (max-width: 480px) {
-            .rainbow-text {
-                font-size: 3em !important;
-                line-height: 0.9;
-            }
-            
-            .hero h1 {
-                font-size: 1.5rem !important;
-            }
-            
-            .hero-content {
-                padding: 20px 10px;
-            }
-            
-            .hero p {
-                font-size: 1rem !important;
-            }
-            
-            .hero-content .btn {
-                font-size: 0.8rem;
-                padding: 10px 15px;
-                margin: 5px 2px;
-            }
-            
-            .col-12 .btn[href*="meta.com"] {
-                font-size: 1.2rem !important;
-                padding: 15px 20px !important;
-            }
-            
-            .features,
-            .content-section {
-                padding: 20px 10px;
-            }
-            
-            .col-md-4 > div[style*="background: rgba"] {
-                padding: 15px !important;
-            }
-            
-            .content-section .col-lg-10 > div {
-                padding: 20px !important;
-            }
-            
-            .content-section p {
-                font-size: 0.95rem !important;
-            }
+        @media (max-width: 520px) {
+            body { font-size: 1.05rem; }
+            .science-card { flex-direction: column; align-items: center; text-align: center; }
+            .btn { width: 100%; }
+            .btn.small, .nav .btn { width: auto; }
+            .chat-fab { font-size: 0.95rem; padding: 10px 14px 8px; }
         }
 
-        @media (max-width: 360px) {
-            .rainbow-text {
-                font-size: 2.5em !important;
-            }
-            
-            .hero h1 {
-                font-size: 1.3rem !important;
-            }
-            
-            .hero-content {
-                padding: 15px 8px;
-            }
-            
-            .col-12 .btn[href*="meta.com"] {
-                font-size: 1.1rem !important;
-                padding: 12px 18px !important;
-            }
-            
-            .hero-content .btn {
-                font-size: 0.75rem;
-                padding: 8px 12px;
-            }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .btn { transition: none; }
         }
     </style>
     <!-- Meta Pixel Code -->
@@ -460,314 +485,356 @@
 </head>
 
 <body>
-<div class="hero">
-    <section class="splash-hero" style="background-image: url('src/images/splash_wide.jpg');">
-    </section>
-    <div class="hero-content">
-        <p style="font-size:2em">Read about Brain Candy in <a href="https://www.forbes.com/sites/cortneyharding/2026/01/29/strobe-lights-vr-and-the-microdose-adjacent-future-of-xr/">Forbes</a> &amp; <a href="https://doubleblindmag.com/home/">Double Blind</a></p>
-        <p style="font-size:1.5em; font-weight: 600;">Buy it now for only $9.99</p>
-        <!-- Get the App -->
-        <div class="row justify-content-center" style="margin-top: 10px;">
-            <!-- Meta Button -->
-            <div class="col-auto text-center mb-3">
-                <a href="https://vr.meta.me/s/1P1LyTfJlutPQR4"
-                    class="btn btn-primary btn-lg" style="font-size: 1.5rem; background-color: #0866FF; border-color: #0866FF; color: #ffffff; padding: 15px 30px; min-width: 180px;">Meta</a>
-            </div>
 
-            <!-- Steam Button -->
-            <div class="col-auto text-center mb-3">
-                <a href="https://store.steampowered.com/app/4055330/Brain_Candy/"
-                    class="btn btn-primary btn-lg" style="font-size: 1.5rem; background: linear-gradient(135deg, #171a21, #2a475e); border: 2px solid #66c0f4; color: #ffffff; padding: 13px 28px; min-width: 180px;">Steam</a>
-            </div>
+    <!-- Sticky top bar -->
+    <header class="topbar">
+        <div class="wrap">
+            <a class="brand" href="#top">
+                <img src="src/images/BrainCandyIcon_64.png" alt="">
+                <span><span class="b1">brain</span> <span class="b2">candy</span></span>
+            </a>
+            <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
+            <nav class="nav" id="nav">
+                <a href="#how">How it works</a>
+                <a href="science.html">Science</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="events.html">Events</a>
+                <a href="https://discord.gg/YW3fwTuUtr">Discord</a>
+                <details>
+                    <summary>More ▾</summary>
+                    <div class="menu">
+                        <a href="app/index.html">Live Preview</a>
+                        <a href="photo.html">GIF Maker</a>
+                        <a href="release-notes.html">Release Notes</a>
+                        <a href="press.html">Press Kit</a>
+                        <a href="https://www.instagram.com/braincandyapp/">Instagram</a>
+                        <a href="https://www.youtube.com/@BrainCandyApp">YouTube</a>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLScG3tZOGbROiBHrK9dtU5hFt-bXN7j3p7FFLbwVgA7abwBR_A/viewform?usp=header">Give Feedback</a>
+                        <a href="chatbot.html">Support Chat</a>
+                        <a href="warning.html">Seizure Warning</a>
+                    </div>
+                </details>
+                <a class="btn small" href="#get">Get it · $9.99</a>
+            </nav>
         </div>
+    </header>
 
-        <!-- User Reviews Section -->
-        <div class="row" style="margin-top: 20px;">
-            <div class="col-12">
-                <h3 style="font-size:2em; color: #FF3366; margin-bottom: 30px; text-align: center;">What Users Are Saying</h3>
-                
-                <div class="row">
-                    <div class="col-md-4 col-sm-12 mb-3">
-                        <div style="background-image: url('http://braincandyapp.com/src/gifs/output_1.gif'); background-size: cover; background-position: center; background-repeat: no-repeat; border: 1px solid rgba(51, 204, 255, 0.3); border-radius: 10px; padding: 20px; text-align: center; margin-bottom: 20px; position: relative;">
-                            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 15, 30, 0.5); border-radius: 10px;"></div>
-                            <div style="position: relative; z-index: 1;">
-                                <div style="color: #FFD700; font-size: 1.2em; margin-bottom: 10px;">★★★★★</div>
-                                <p style="font-style: italic; margin-bottom: 15px; color: #e0e0e0; font-size: 0.95rem;">"An original visual journey into the world of consciousness in VR. Perfect for unwinding after an intense session or stimulating your creativity."</p>
-                                <p style="color: #33CCFF; font-weight: 600; font-size: 0.9rem;">- Majerik</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4 col-sm-12 mb-3">
-                        <div style="background-image: url('http://braincandyapp.com/src/gifs/output_22.gif'); background-size: cover; background-position: center; background-repeat: no-repeat; border: 1px solid rgba(51, 204, 255, 0.5); border-radius: 10px; padding: 20px; text-align: center; margin-bottom: 20px; position: relative;">
-                            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 15, 30, 0.5); border-radius: 10px;"></div>
-                            <div style="position: relative; z-index: 1;">
-                                <div style="color: #FFD700; font-size: 1.2em; margin-bottom: 10px;">★★★★★</div>
-                                <p style="font-style: italic; margin-bottom: 15px; color: #e0e0e0; font-size: 0.95rem;">"This is the meditation app I have been searching for! I have hundreds of Quest games and most every meditation app. This is the only app I use daily."</p>
-                                <p style="color: #33CCFF; font-weight: 600; font-size: 0.9rem;">- Kopper23</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4 col-sm-12 mb-3">
-                        <div style="background-image: url('http://braincandyapp.com/src/gifs/output_13.gif'); background-size: cover; background-position: center; background-repeat: no-repeat; border: 1px solid rgba(51, 204, 255, 0.3); border-radius: 10px; padding: 20px; text-align: center; margin-bottom: 20px; position: relative;">
-                            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 15, 30, 0.5); border-radius: 10px;"></div>
-                            <div style="position: relative; z-index: 1;">
-                                <div style="color: #FFD700; font-size: 1.2em; margin-bottom: 10px;">★★★★★</div>
-                                <p style="font-style: italic; margin-bottom: 15px; color: #e0e0e0; font-size: 0.95rem;">"I love this app, it's so trippy and awesome, makes my brain tingle and it genuinely can be relaxing, but also intense. Totally worth the money!"</p>
-                                <p style="color: #33CCFF; font-weight: 600; font-size: 0.9rem;">- KoolenDasheppi</p>
-                            </div>
-                        </div>
-                    </div>
+    <main id="top">
+
+        <!-- Hero -->
+        <div class="banner" role="img" aria-label="Brain Candy logo: a candy-colored brain with an eye, surrounded by swirling patterns"></div>
+
+        <div class="hero">
+            <div class="wrap">
+                <span class="eyebrow">Not another VR meditation app</span>
+                <h1>The only VR app powered by <span class="pink">stroboscopic</span> <span class="blue">light</span></h1>
+                <p class="lede">
+                    Flickering light has been shown to create <strong>noticeable altered states of consciousness</strong>.
+                    Brain Candy puts it in your headset: vivid color, impossible geometry, and sweet states of mind, all made by your own brain.
+                </p>
+                <div class="cta-row">
+                    <a class="btn blue-btn" href="https://vr.meta.me/s/1P1LyTfJlutPQR4">Get it on Meta Quest</a>
+                    <a class="btn" href="https://store.steampowered.com/app/4055330/Brain_Candy/">Get it on Steam</a>
+                </div>
+                <p class="price">Only $9.99</p>
+                <p class="fineprint">Uses flashing light. Please read the <a href="warning.html">seizure warning</a> first.</p>
+
+                <div class="press">
+                    <span>As seen in</span>
+                    <a href="https://www.forbes.com/sites/cortneyharding/2026/01/29/strobe-lights-vr-and-the-microdose-adjacent-future-of-xr/">Forbes</a>
+                    <a href="https://doubleblindmag.com/home/">DoubleBlind</a>
                 </div>
             </div>
         </div>
 
-        <!-- Button Groups in Boxes -->
-        <div class="row" style="margin-top: 40px;">
-            <!-- Try It Out -->
-            <div class="col-md-4 col-sm-12 mb-3">
-                <div style="background: rgba(0,0,0,0.6); padding: 25px; border-radius: 15px; margin-bottom: 20px;">
-                    <h3 style="font-size:1.3em; color: #00FFFF; margin-bottom: 20px; text-align: center;">Try It Out</h3>
-                    <div class="button-group" style="text-align: center;">
-                        <a href="app/index.html" class="btn btn-primary btn-lg">Live Preview</a>
+        <!-- What makes it different -->
+        <section class="band" id="different">
+            <div class="wrap">
+                <h2 class="center">So what's <span class="yellow">different?</span></h2>
+                <p class="section-intro">
+                    Most VR wellness apps show you somewhere nice and ask you to relax.
+                    Brain Candy uses flicker light stimulation, a technique from art and research, to change what you see and how you feel.
+                </p>
+                <div class="versus">
+                    <div class="card them">
+                        <h3>Other VR meditation apps</h3>
+                        <ul>
+                            <li>A pretty place to sit</li>
+                            <li>A voice asking you to calm down</li>
+                            <li>Getting into a new state is up to you</li>
+                        </ul>
                     </div>
-                    <div class="button-group" style="text-align: center;">
-                        <a href="photo.html" class="btn btn-primary btn-lg" style="background-color: #b7ff00; border-color: #bfff00; color:#000">GIF Maker</a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Learn More -->
-            <div class="col-md-4 col-sm-12 mb-3">
-                <div style="background: rgba(0,0,0,0.6); padding: 25px; border-radius: 15px; margin-bottom: 20px;">
-                    <h3 style="font-size:1.3em; color: #FFFF00; margin-bottom: 20px; text-align: center;">Learn More</h3>
-                    <div class="button-group" style="text-align: center;">
-                        <a href="warning.html" class="btn btn-primary btn-lg" style="font-size: 1.5rem; background-color: #dc3545; border-color: #dc3545; color: #ffffff; padding: 15px 30px;">Seizure Warning</a>
-                        <a href="release-notes.html" class="btn btn-primary btn-lg" style="margin: 5px;">Release Notes</a>
-                        <a href="science.html" class="btn btn-primary btn-lg" style="margin: 5px;">Science</a>
-                        <a href="gallery.html" class="btn btn-primary btn-lg" style="margin: 5px;">DLC Gallery</a>
-                        <a href="events.html" class="btn btn-primary btn-lg" style="margin: 5px;">Events Blog</a>
-                        <a href=" https://www.instagram.com/braincandyapp/" class="btn btn-primary btn-lg" style="margin: 5px;">Instagram</a>
-                        <a href="https://www.youtube.com/@BrainCandyApp" class="btn btn-primary btn-lg" style="margin: 5px;">YouTube</a>
-                        <a href="press.html" class="btn btn-primary btn-lg" style="margin: 5px;">Press Kit</a>
+                    <div class="card us">
+                        <h3>Brain Candy</h3>
+                        <ul>
+                            <li>Stroboscopic light in tuned rhythms</li>
+                            <li>Your own visual system creates the patterns</li>
+                            <li>A shift you can notice, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10089352/#:~:text=First%2C%20we%20tested%20how%20the,at%2010%20Hz%20rhythmic%20FLS.">documented in research</a></li>
+                            <li>A tunable buffet, from calm to intense</li>
+                        </ul>
                     </div>
                 </div>
             </div>
-            
-            <!-- Feedback & Safety -->
-            <div class="col-md-4 col-sm-12 mb-3">
-                <div style="background: rgba(0,0,0,0.6); padding: 25px; border-radius: 15px; margin-bottom: 20px;">
-                    <h3 style="font-size:1.3em; color: #FF6600; margin-bottom: 20px; text-align: center;">Community</h3>
-                    <div class="button-group" style="text-align: center;">
-                        <a href="https://docs.google.com/forms/d/e/1FAIpQLScG3tZOGbROiBHrK9dtU5hFt-bXN7j3p7FFLbwVgA7abwBR_A/viewform?usp=header" class="btn btn-primary btn-lg" style="margin: 5px;">Give Feedback</a>
-                        <a href="https://discord.gg/YW3fwTuUtr" class="btn btn-primary btn-lg" style="margin: 5px;">Discord</a>
-                        <a href="chatbot.html" class="btn btn-primary btn-lg" style="margin: 5px; background-color: #8ebb05;">Support Chat</a>
+        </section>
+
+        <!-- How it works -->
+        <section id="how">
+            <div class="wrap">
+                <h2 class="center">How it <span class="pink">works</span></h2>
+                <p class="section-intro">Three steps, no homework.</p>
+                <div class="grid-3">
+                    <div class="step">
+                        <div class="num">1</div>
+                        <h3>Put on your headset</h3>
+                        <p class="muted">Get comfy, pick a session, and keep your eyes open.</p>
+                    </div>
+                    <div class="step">
+                        <div class="num">2</div>
+                        <h3>The light starts to flicker</h3>
+                        <p class="muted">Flickering light enters through your open eyes and may influence neural rhythms and connectivity.</p>
+                    </div>
+                    <div class="step">
+                        <div class="num">3</div>
+                        <h3>Your brain does the rest</h3>
+                        <p class="muted">Users report unique states of mind that can support a variety of practices, from relaxation to exploration.</p>
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="features">
-    <div class="container">
-        <!-- Only Statement -->
-        <div class="row">
-            <div class="col-lg-10 mx-auto text-center" style="margin-bottom: 40px;">
-                <div style="background: rgba(0,0,0,0.8); padding: 30px; border-radius: 15px; border: 2px solid #33CCFF;">
-                    <p style="font-size: 1.4rem; font-weight: 600; color: #33CCFF; margin: 0; line-height: 1.4;">
-                        Brain Candy is the only VR app using flicker light stimulation, a technique used in art and research to explore altered states of consciousness.
-                    </p>
-                </div>
-            </div>
-        </div>
 
-        <!-- Collaborators Section -->
-        <div class="row">
-            <div class="col-12 text-center" style="margin-bottom: 30px;">
-                <h2 style="color: #33CCFF; font-size: 2.5rem;">Collaborators</h2>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="col-md-4 col-sm-12 mb-4">
-                <div style="width: 100%; padding-top: 56.25%; position: relative; overflow: hidden; border-radius: 10px; margin-bottom: 20px;">
-                    <img src="src/images/Barrett.png" alt="Dr. Deirdre Barrett" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%; height: 100%; object-fit: cover;">
-                </div>
-                <h3>Dr. Deirdre Barrett</h3>
-                <p>Harvard psychologist and dream researcher. Author of "The Committee of Sleep" and expert on consciousness, dreams, and altered states.</p>
-            </div>
-            <div class="col-md-4 col-sm-12 mb-4">
-                <div style="width: 100%; padding-top: 56.25%; position: relative; overflow: hidden; border-radius: 10px; margin-bottom: 20px;">
-                    <img src="src/images/EastForest.png" alt="East Forest" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%; height: 100%; object-fit: cover;">
-                </div>
-                <h3>East Forest</h3>
-                <p>Musician and ceremonial guide known for psychedelic-assisted therapy soundscapes. His work supports healing and transformative experiences.</p>
-            </div>
-            <div class="col-md-4 col-sm-12 mb-4">
-                <div style="width: 100%; padding-top: 56.25%; position: relative; overflow: hidden; border-radius: 10px; margin-bottom: 20px;">
-                    <img src="src/images/Symmetric.png" alt="Symmetric Vision" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%; height: 100%; object-fit: cover;">
-                </div>
-                <h3>Symmetric Vision</h3>
-                <p>Visionary artist Raimonds creates intensely psychedelic fractal and geometric artwork that explores the boundaries of perception.</p>
-            </div>
-        </div>
-
-        <!-- Use Cases Section -->
-        <div class="row" style="margin-top: 50px;">
-            <div class="col-12 text-center" style="margin-bottom: 30px;">
-                <h2 style="color: #33CCFF; font-size: 2.5rem;">Use Cases</h2>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="col-md-4 col-sm-12 mb-4">
-                <div class="feature-video-wrapper">
-                    <video class="feature-video" autoplay loop muted playsinline>
-                        <source src="src/images/bc_001.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                </div>
-                <h3>Brain Hacking</h3>
-                <p>Users report that Brain Candy can support their goals of mental efficiency.</p>
-            </div>
-            <div class="col-md-4 col-sm-12 mb-4">
-                <div class="feature-video-wrapper">
-                    <video class="feature-video" autoplay loop muted playsinline>
-                        <source src="src/images/bc_002.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                </div>
-                <h3>Attention</h3>
-                <p>Users report that Brain Candy helps them clear mental clutter and refocus attention.</p>
-            </div>
-            <div class="col-md-4 col-sm-12 mb-4">
-                <div class="feature-video-wrapper">
-                    <video class="feature-video" autoplay loop muted playsinline>
-                        <source src="src/images/bc_003.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                </div>
-                <h3>Psychonaut</h3>
-                <p>Brain Candy uses techniques shown to induce altered states of mind. Use it alone or to augment your practice.</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-    <div style="background-image: url('src/images/BCBG_02.jpg'); background-size: 512px; background-position: center; background-repeat: repeat; padding: 50px 20px;">
-        <div class="container">
-            <!-- Video Section -->
-            <div style="color: white; text-align: center; padding: 0px 20px; margin-bottom: 50px;">
-                <div class="video-container" style="max-width: 900px; width: 100%; margin: 0 auto;">
-                    <iframe src="https://www.youtube.com/embed/7Z0o1Ltpz5M?si=27_I1s8Dr-Xxz2yi" title="YouTube video player"
-                        frameborder="0"
+                <div class="video-frame" style="margin-top: 56px;">
+                    <iframe src="https://www.youtube.com/embed/7Z0o1Ltpz5M?si=27_I1s8Dr-Xxz2yi" title="Brain Candy trailer"
+                        loading="lazy"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
             </div>
-        </div>
-    </div>
+        </section>
 
-    <!-- Content Section -->
-    <div class="content-section">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-6 col-sm-12 mb-4">
-                    <img src="src/images/CandyGif_A.gif" alt="Image 1" class="content-image">
-                    <h3>The Science of Light</h3>
-                    <p>Brain Candy uses flickering lights and visual patterns guided by research into hallucinatory visual phenomena by
-                        <a href="https://en.wikipedia.org/wiki/Heinrich_Kl%C3%BCver">Heinrich Kluver</a> which may help guide exploration of relaxation, focus, and energy states. We bring science, art, and <a href="https://youtu.be/0OMdNJ9WDBU?si=t9aDd4tJS3tHy3hE"><strong>fun</strong></a> together for an unforgettable experience.
-                    </p>
-                </div>
-                <div class="col-md-6 col-sm-12 mb-4">
-                    <img src="src/images/CandyGif_B.gif" alt="Image 2" class="content-image">
-                    <h3>How It Works</h3>
-                   <p>Flickering light enters through your open eyes and may influence neural rhythms and connectivity, which users report creates unique states of mind that can support a variety of practices.</p>
-                </div>
-            </div>
-            <div class="row mt-5">
-                <div class="col-md-6 col-sm-12 mb-4">
-                    <img src="src/images/CandyGif_C.gif" alt="Image 3" class="content-image">
-                    <h3>Designed for Everyone</h3>
-                    <p>Whether you're looking to melt away stress, boost your focus, or unlock your creativity, Brain
-                        Candy is here to sweeten your day. Our intuitive design makes it easy for anyone to explore and enjoy.
-                    </p>
-                </div>
-                <div class="col-md-6 col-sm-12 mb-4">
-                    <img src="src/images/CandyGif_D.gif" alt="Image 4" class="content-image">
-                    <h3>Sweet States of Mind</h3>
-                    <p>From calming relaxation to bursts of mental energy, Users report discovering elusive,
-                        ephemeral, <a
-                            href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10089352/#:~:text=First%2C%20we%20tested%20how%20the,at%2010%20Hz%20rhythmic%20FLS.">altered
-                            states</a>. Let our light pulses help you find places of wonder, awe, and inner balance.</p>
-                </div>
-            </div>
-
-            
-            
-            <!-- About Brain Candy Section -->
-            <div class="content-section" style="padding: 60px 20px;">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-lg-10 mx-auto">
-                            <div style="background: rgba(0,0,0,0.7); padding: 40px; border-radius: 20px; margin-bottom: 30px; text-align: left;">
-                                <p style="font-size: 1.4rem; line-height: 1.8; color: #33CCFF; font-weight: 600;">
-                                    Brain Candy is DOPE.
-                                </p>
-                                
-                                <!-- Image -->
-                                <!-- <img src="src/images/bccartoon.jpg" alt="Brain Candy" style="width: 100%; height: auto; margin: 20px 0; border-radius: 10px;"> -->
-                                
-                                <p style="font-size: 1.3rem; line-height: 1.8; color: #ffffff;">
-                                    <strong>Brain Candy</strong> fuses neuroscience and immersive art to create a new class of wellness and entertainment technology.
-                                    At its core is <strong>Dynamic Oscillatory Pattern Entrainment (DOPE)</strong> — a method that uses structured rhythms of light, sound, and gentle vibration designed to work with the brain's natural patterns.
-                                    Rather than offering a one-size-fits-all experience, Brain Candy provides a <em>tunable buffet</em> designed to satisfy the wide spectrum of human perceptual palates.
-                                </p>
-                                <p style="font-size: 1.3rem; line-height: 1.8; color: #ffffff;">
-                                    Inspired by research on neural entrainment and attention restoration, it pairs rhythmic stimulation with flowing, non-semantic patterns. Research suggests our visual systems may process natural, fractal patterns more efficiently due to evolutionary exposure to similar forms in nature.
-                                </p>
-                                <p style="font-size: 1.3rem; line-height: 1.8; color: #ffffff;">
-                                    The result is a <strong>neuro-aesthetic platform</strong> that is rigorously designed, yet playfully engaging. Equally suited to support your efforts to focus, relax, and relieve stress, as well as for the safe exploration of altered states and vivid perceptual effects.
-                                </p>
-                            </div>
-                        </div>
+        <!-- Reviews -->
+        <section class="band" id="reviews">
+            <div class="wrap">
+                <h2 class="center">What users are <span class="blue">saying</span></h2>
+                <div class="grid-3" style="margin-top: 36px;">
+                    <div class="card review">
+                        <div class="stars">★★★★★</div>
+                        <p>"This is the meditation app I have been searching for! I have hundreds of Quest games and most every meditation app. This is the only app I use daily."</p>
+                        <p class="who">Kopper23</p>
+                    </div>
+                    <div class="card review">
+                        <div class="stars">★★★★★</div>
+                        <p>"I love this app, it's so trippy and awesome, makes my brain tingle and it genuinely can be relaxing, but also intense. Totally worth the money!"</p>
+                        <p class="who">KoolenDasheppi</p>
+                    </div>
+                    <div class="card review">
+                        <div class="stars">★★★★★</div>
+                        <p>"An original visual journey into the world of consciousness in VR. Perfect for unwinding after an intense session or stimulating your creativity."</p>
+                        <p class="who">Majerik</p>
                     </div>
                 </div>
             </div>
+        </section>
+
+        <!-- Use cases -->
+        <section id="uses">
+            <div class="wrap">
+                <h2 class="center">What people <span class="lilac">use it for</span></h2>
+                <div class="grid-3" style="margin-top: 36px;">
+                    <div>
+                        <video class="media" autoplay loop muted playsinline>
+                            <source src="src/images/bc_001.mp4" type="video/mp4">
+                        </video>
+                        <h3>Brain Hacking</h3>
+                        <p class="muted">Users report that Brain Candy can support their goals of mental efficiency.</p>
+                    </div>
+                    <div>
+                        <video class="media" autoplay loop muted playsinline>
+                            <source src="src/images/bc_002.mp4" type="video/mp4">
+                        </video>
+                        <h3>Attention</h3>
+                        <p class="muted">Users report that Brain Candy helps them clear mental clutter and refocus attention.</p>
+                    </div>
+                    <div>
+                        <video class="media" autoplay loop muted playsinline>
+                            <source src="src/images/bc_003.mp4" type="video/mp4">
+                        </video>
+                        <h3>Psychonaut</h3>
+                        <p class="muted">Brain Candy uses techniques shown to induce altered states of mind. Use it alone or to augment your practice.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Science -->
+        <section class="band" id="science">
+            <div class="wrap">
+                <h2 class="center">The <span class="mint">science</span> of light</h2>
+                <p class="section-intro">Science, art, and <a href="https://youtu.be/0OMdNJ9WDBU?si=t9aDd4tJS3tHy3hE">fun</a>, together for an unforgettable experience.</p>
+                <div class="grid-2">
+                    <div class="card science-card">
+                        <img class="thumb" src="src/images/CandyGif_A.gif" alt="" loading="lazy">
+                        <div>
+                            <h3>Guided by research</h3>
+                            <p>Brain Candy uses flickering lights and visual patterns guided by research into hallucinatory visual phenomena by
+                                <a href="https://en.wikipedia.org/wiki/Heinrich_Kl%C3%BCver">Heinrich Klüver</a>, which may help guide exploration of relaxation, focus, and energy states.</p>
+                        </div>
+                    </div>
+                    <div class="card science-card">
+                        <img class="thumb" src="src/images/CandyGif_D.gif" alt="" loading="lazy">
+                        <div>
+                            <h3>Sweet states of mind</h3>
+                            <p>From calming relaxation to bursts of mental energy, users report discovering elusive, ephemeral,
+                                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10089352/#:~:text=First%2C%20we%20tested%20how%20the,at%2010%20Hz%20rhythmic%20FLS.">altered states</a>.
+                                Let our light pulses help you find places of wonder, awe, and inner balance.</p>
+                        </div>
+                    </div>
+                    <div class="card science-card">
+                        <img class="thumb" src="src/images/CandyGif_B.gif" alt="" loading="lazy">
+                        <div>
+                            <h3>Natural patterns</h3>
+                            <p>Inspired by research on neural entrainment and attention restoration, it pairs rhythmic stimulation with flowing, non-semantic patterns. Research suggests our visual systems may process natural, fractal patterns more efficiently due to evolutionary exposure to similar forms in nature.</p>
+                        </div>
+                    </div>
+                    <div class="card science-card">
+                        <img class="thumb" src="src/images/CandyGif_C.gif" alt="" loading="lazy">
+                        <div>
+                            <h3>Designed for everyone</h3>
+                            <p>Whether you're looking to melt away stress, boost your focus, or unlock your creativity, Brain Candy is here to sweeten your day. Our intuitive design makes it easy for anyone to explore and enjoy.</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="center" style="margin-top: 36px;"><a class="btn ghost" href="science.html">Read more of the science</a></p>
+            </div>
+        </section>
+
+        <!-- Collaborators -->
+        <section id="collaborators">
+            <div class="wrap">
+                <h2 class="center">Made with <span class="pink">brilliant</span> people</h2>
+                <div class="grid-3" style="margin-top: 36px;">
+                    <div>
+                        <img class="media" src="src/images/Barrett.png" alt="Dr. Deirdre Barrett" loading="lazy">
+                        <h3>Dr. Deirdre Barrett</h3>
+                        <p class="muted">Harvard psychologist and dream researcher. Author of "The Committee of Sleep" and expert on consciousness, dreams, and altered states.</p>
+                    </div>
+                    <div>
+                        <img class="media" src="src/images/EastForest.png" alt="East Forest" loading="lazy">
+                        <h3>East Forest</h3>
+                        <p class="muted">Musician and ceremonial guide known for psychedelic-assisted therapy soundscapes. His work supports healing and transformative experiences.</p>
+                    </div>
+                    <div>
+                        <img class="media" src="src/images/Symmetric.png" alt="Symmetric Vision" loading="lazy">
+                        <h3>Symmetric Vision</h3>
+                        <p class="muted">Visionary artist Raimonds creates intensely psychedelic fractal and geometric artwork that explores the boundaries of perception.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section class="band about" id="about">
+            <div class="narrow">
+                <h2>Neuroscience meets <span class="lilac">immersive art</span></h2>
+                <p>
+                    <strong>Brain Candy</strong> fuses neuroscience and immersive art to create a new class of wellness and entertainment technology.
+                    At its core is a method that uses structured rhythms of light, sound, and gentle vibration designed to work with the brain's natural patterns.
+                    Rather than offering a one-size-fits-all experience, Brain Candy provides a <em>tunable buffet</em> designed to satisfy the wide spectrum of human perceptual palates.
+                </p>
+                <p>
+                    The result is a <strong>neuro-aesthetic platform</strong> that is rigorously designed, yet playfully engaging.
+                    Equally suited to support your efforts to focus, relax, and relieve stress, as well as for the safe exploration of altered states and vivid perceptual effects.
+                </p>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="final" id="get">
+            <div class="wrap">
+                <h2>Ready for a <span class="yellow">sweet</span> state of mind?</h2>
+                <p style="font-size: 1.3rem; margin-bottom: 28px;">Brain Candy is $9.99 on Meta Quest and Steam.</p>
+                <div class="cta-row">
+                    <a class="btn blue-btn" href="https://vr.meta.me/s/1P1LyTfJlutPQR4">Get it on Meta Quest</a>
+                    <a class="btn" href="https://store.steampowered.com/app/4055330/Brain_Candy/">Get it on Steam</a>
+                    <a class="btn ghost" href="app/index.html">Try the live preview</a>
+                </div>
+                <p class="warning">
+                    Brain Candy uses flashing, stroboscopic light, which is not safe for everyone.
+                    <a href="warning.html">Read the seizure warning</a> before you play.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <div class="foot-grid">
+                <div>
+                    <h3 class="pink">Try it</h3>
+                    <ul>
+                        <li><a href="https://vr.meta.me/s/1P1LyTfJlutPQR4">Meta Quest</a></li>
+                        <li><a href="https://store.steampowered.com/app/4055330/Brain_Candy/">Steam</a></li>
+                        <li><a href="app/index.html">Live Preview</a></li>
+                        <li><a href="photo.html">GIF Maker</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="blue">Learn</h3>
+                    <ul>
+                        <li><a href="science.html">Science</a></li>
+                        <li><a href="gallery.html">DLC Gallery</a></li>
+                        <li><a href="release-notes.html">Release Notes</a></li>
+                        <li><a href="warning.html">Seizure Warning</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="lilac">Community</h3>
+                    <ul>
+                        <li><a href="https://discord.gg/YW3fwTuUtr">Discord</a></li>
+                        <li><a href="https://www.instagram.com/braincandyapp/">Instagram</a></li>
+                        <li><a href="https://www.youtube.com/@BrainCandyApp">YouTube</a></li>
+                        <li><a href="events.html">Events Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="yellow">Help</h3>
+                    <ul>
+                        <li><a href="chatbot.html">Support Chat</a></li>
+                        <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScG3tZOGbROiBHrK9dtU5hFt-bXN7j3p7FFLbwVgA7abwBR_A/viewform?usp=header">Give Feedback</a></li>
+                        <li><a href="press.html">Press Kit</a></li>
+                        <li><a href="mailto:braincandyapp@proton.me">info@braincandyapp.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="legal">
+                &copy; 2024, Developed by: Brain Candy LLC. All rights reserved.
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="eula.html">Terms of Service</a>
+            </p>
         </div>
-    </div>
+    </footer>
 
-    <!-- Floating Support Chat Button -->
-    <div style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;">
-        <a href="chatbot.html" style="
-            background: linear-gradient(135deg, #8ebb05, #a8d905);
-            color: white;
-            padding: 15px 20px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            box-shadow: 0 4px 15px rgba(142, 187, 5, 0.4);
-            transition: transform 0.2s, box-shadow 0.2s;
-            display: block;
-            text-align: center;
-            min-width: 120px;
-        " onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 6px 20px rgba(142, 187, 5, 0.6)';" 
-           onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 15px rgba(142, 187, 5, 0.4)';">
-            💬 Support Chat
-        </a>
-    </div>
+    <a class="chat-fab" href="chatbot.html">💬 Support</a>
 
-    <div class="footer">
-        <p>&copy; 2024, Developed by: Brain Candy LLC. All rights reserved.</p>
-        <ul class="list-inline">
-            <li class="list-inline-item"><a href="privacy.html" style="color:white;">Privacy Policy</a></li>
-            <li class="list-inline-item"><a href="eula.html" style="color:white;">Terms of Service</a></li>
-            <li class="list-inline-item"><a href="mailto:braincandyapp@proton.me"
-                    style="color:white;">info@braincandyapp.com</a></li>
-        </ul>
-    </div>
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+        (function () {
+            var toggle = document.querySelector('.nav-toggle');
+            var nav = document.getElementById('nav');
+            toggle.addEventListener('click', function () {
+                var open = nav.classList.toggle('open');
+                toggle.setAttribute('aria-expanded', open);
+            });
+            nav.addEventListener('click', function (e) {
+                if (e.target.closest('a')) {
+                    nav.classList.remove('open');
+                    toggle.setAttribute('aria-expanded', false);
+                    var d = nav.querySelector('details');
+                    if (d) d.open = false;
+                }
+            });
+            document.addEventListener('click', function (e) {
+                var d = nav.querySelector('details');
+                if (d && d.open && !d.contains(e.target)) d.open = false;
+            });
+        })();
+    </script>
 </body>
 
 </html>
